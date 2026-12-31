@@ -7,7 +7,7 @@ ESFORZA is an application that is specialized for tracking outdoor activities su
 ------------------------------------------------------------
 ESFORZA leverages the awesome Ruby on Rails backend framework using PostgreSQL as the database. Also uses the JavaScript React-Redux in order to interface with the frontend.
 
-This project also used the Google Maps JavaScript API. As well as other sub-API that enhance the functionality of the Maps API. Those were the Maps Directions API, Maps Elevation API, Static Maps API, and a couple others.
+This project also used the Google Maps JavaScript API. As well as other sub-API that enhance the functionality of the Maps API. Those were the Routes API, Maps Elevation API, Static Maps API, and a couple others.
 
 ## Features
 ------------------------------------------------------------
@@ -49,36 +49,9 @@ This project also used the Google Maps JavaScript API. As well as other sub-API 
 ## Calculating Total Distance
 ------------------------------------------------------------
 
-- A challenge that I faced for a bit, while creating this project was how to calculate the distance that will be traveled during the route. I tried to look through the docs to see if there was a way to just extract this information from one of the google map objects to no avail. 
+- A challenge I faced when I first built this was working out how far a route travels, since the total wasn't available directly. I found that the directions were split into legs, each with its own distance, so I looped over them and added them up. Then I used a custom time function to estimate how long the route would take.
 
-- I then noticed that the route property on the directions object had some other properties that could be useful. The one that I used was the legs property which was an array of different points along the path. These points all have a distance value which I then iterated over and added them all up in order to figure out the distance. Then I also used a custom time function in order to estimate how long a route would take to navigate.
-
-```JavaScript
-calcTotalDistance(directions) {
-        let distance = 0;
-        const route = directions.routes[0];
-
-        for (let i = 0; i < route.legs.length; i++) {
-            distance += route.legs[i].distance.value;
-        }
-
-        distance /= 1000;
-        distance /= 1.60934;
-        const distanceString = distance.toFixed(2); // to limit and converts float into a string
-
-        const time = (60 * distanceString / 4.43).toFixed(2);
-        this.setState({
-            time: Math.round(time * 60), // the database stores seconds
-            distance: distanceString
-        })
-
-        const distanceElement = document.getElementById("distance")
-        const timeElement = document.getElementById("time");
-
-        distanceElement.innerHTML = distanceString + " " + "mi";
-        timeElement.innerHTML = this.timeConverter(time); // formats time so that it appears nicer in the browser
-    }
-```
+- In the 2026 update I moved from Google's older Directions service to the Routes library, which returns the total distance itself. It doesn't draw anything, so `frontend/util/maps.js` now draws the line and builds the thumbnail. Elevation gain is measured at 100 points along the route.
 
 ## Run it locally
 
