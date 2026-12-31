@@ -1,64 +1,48 @@
-class Api::LocationsController < ApplicationController
-    def index
-        @locations = Location.all
-        render "api/locations/index"
+class Api::LocationsController < Api::BaseController
+  before_action :set_location, only: [:show, :update, :destroy]
+
+  def index
+    @locations = user_locations
+  end
+
+  def show
+  end
+
+  def create
+    @location = current_user.routes.find(location_params[:route_id]).locations.new(location_params)
+
+    if @location.save
+      render "api/locations/show"
+    else
+      render json: @location.errors.full_messages, status: :unprocessable_content
     end
-    
-    def show
-        @location = Location.find(params[:id])
-        render "api/locations/show"
+  end
+
+  def update
+    if @location.update(location_params.except(:route_id))
+      render "api/locations/show"
+    else
+      render json: @location.errors.full_messages, status: :unprocessable_content
     end
+  end
 
-    def create
-        @location = Location.new(location_params)
+  def destroy
+    @location.destroy!
+    render "api/locations/show"
+  end
 
-        if @location.save
-            render "api/locations/show"
-        else
-            render json: @location.errors.full_messages, status: 422
-        end
-    end
-    
-    def update
-        # debugger
-        if current_user
-            @location = current_user.routes.locations.find(params[:id])
-        else
-            @location = Location.find(params[:id])
-        end
-        
-        if @location.update(location_params)
-            render "api/locations/show"
-        else
-            render json: @location.errors.full_messages, status: 422
-        end
+  private
 
-    end
+  # Looking records up through the user keeps other people's data out of reach.
+  def user_locations
+    Location.where(route: current_user.routes)
+  end
 
-    def destroy
-        # debugger
-        @location = Location.find(params[:id])
-        if @location.destroy
-            render json: "api/locations/show"
-        else
-            render json: ["Location does not exist!"], status: 404
-        end
-    end
+  def set_location
+    @location = user_locations.find(params[:id])
+  end
 
-    def delete_multiple
-        location_ids = params[:location_ids] # array 
-
-        location_ids.each do |id|
-            @location = Location.find(id)
-            @location.destroy
-        end
-
-        render json: location_ids
-    end
-
-    private
-
-    def location_params
-        params.require(:location).permit(:route_id, :sequence, :lat, :lng)
-    end
+  def location_params
+    params.expect(location: [:route_id, :sequence, :lat, :lng])
+  end
 end

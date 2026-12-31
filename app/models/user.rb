@@ -18,7 +18,7 @@ class User < ApplicationRecord
     validates :username, presence: true, uniqueness: true
     validates :session_token, presence: true, uniqueness: true
     validates :password_digest, presence: true
-    validates :gender, inclusion: { in: ["M","F", "Other"]}, allow_nil: true
+    validates :gender, inclusion: { in: ["M","F", "Other"]}, allow_blank: true
     validates :password, length: { minimum: 6, allow_nil: true}
 
     attr_reader :password
@@ -64,4 +64,3 @@ class User < ApplicationRecord
     end
 end
 
-###### CONTINUE USER AUTH

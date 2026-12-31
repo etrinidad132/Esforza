@@ -1,22 +1,5 @@
-export const login = (user) => (
-    $.ajax({
-        method: 'POST',
-        url: '/api/session',
-        data: { user }
-    })
-);
+import { request } from "./api";
 
-export const signup = (user) => (
-    $.ajax({
-        method: 'POST',
-        url: '/api/users',
-        data: { user }
-    })
-);
-
-export const logout = () => (
-    $.ajax({
-        method: 'DELETE',
-        url: '/api/session'
-    })
-);
+export const login = (user) => request("POST", "/api/session", { user });
+export const signup = (user) => request("POST", "/api/users", { user });
+export const logout = () => request("DELETE", "/api/session");

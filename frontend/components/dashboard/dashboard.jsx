@@ -1,12 +1,11 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import ActivityDisplayItem from "./activity_display_item";
+import { formatTime } from "../../util/format";
 
 class Dashboard extends React.Component {
   constructor(props) {
     super(props);
-
-    this.timeConverter = this.timeConverter.bind(this);
     this.userFlair = this.userFlair.bind(this);
   }
 
@@ -17,23 +16,6 @@ class Dashboard extends React.Component {
     this.props.fetchWorkouts();
   }
 
-  timeConverter(seconds) {
-    let secText = seconds % 60;
-    let minText = Math.floor((seconds % 3600) / 60);
-    const hourText = Math.floor(seconds / 3600);
-
-    if (secText < 10) {
-      secText = `0${secText}`;
-    }
-
-    if (hourText >= 1 && minText < 10) {
-      minText = `0${minText}`;
-    }
-
-    return hourText >= 1
-      ? `${hourText}:${minText}:${secText}`
-      : `${minText}:${secText}`;
-  }
 
   userFlair() {
     return (
@@ -65,7 +47,6 @@ class Dashboard extends React.Component {
     // activityFeed.sort((x, y) => Math.sign(y.id - x.id));
 
     const activityDisplay = activityFeed.map((activity, index) => {
-      activity.username = this.props.users[activity.user_id].username;
       let type = activity.date_created ? "training" : "routes";
 
       return (
@@ -117,7 +98,7 @@ class Dashboard extends React.Component {
                 </section>
                 <section className="statistic">
                   <label>Time</label>
-                  <h2>{this.timeConverter(totalTime)}</h2>
+                  <h2>{formatTime(totalTime)}</h2>
                 </section>
               </div>
             </div>
@@ -138,6 +119,7 @@ class Dashboard extends React.Component {
               <a
                 className="personal"
                 target="_blank"
+                rel="noopener noreferrer"
                 href="https://github.com/etrinidad132/"
               >
                 View Profile
@@ -154,6 +136,7 @@ class Dashboard extends React.Component {
               <a
                 className="personal"
                 target="_blank"
+                rel="noopener noreferrer"
                 href="https://www.linkedin.com/in/edward-trinidad/"
               >
                 View My Profile
@@ -170,6 +153,7 @@ class Dashboard extends React.Component {
               <a
                 className="personal"
                 target="_blank"
+                rel="noopener noreferrer"
                 href="https://angel.co/u/edward-trinidad"
               >
                 View My Profile

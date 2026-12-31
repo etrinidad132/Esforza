@@ -14,6 +14,8 @@ export default class WorkoutNew extends Component {
       minutes: 0,
       //   seconds: "0",
       seconds: 0,
+      time: 0,
+      description: "",
       activity_type: "run",
       date_created: this.formatDate(Date.now()),
     };
@@ -54,7 +56,7 @@ export default class WorkoutNew extends Component {
         // reformat after
         (res) => {
           // console.log(res.workout.id); // comment this out after show page is built
-          this.props.history.push(`/training/${res.workout.id}`);
+          res.workout && this.props.history.push(`/training/${res.workout.id}`);
         }
       );
     }
@@ -77,8 +79,8 @@ export default class WorkoutNew extends Component {
     return (
       <section className="workout-errors">
         {this.props.errors.map((error, i) => (
-          <ul>
-            <li key={`error-${i}`}>{error}</li>
+          <ul key={`error-${i}`}>
+            <li>{error}</li>
           </ul>
         ))}
       </section>
@@ -100,6 +102,7 @@ export default class WorkoutNew extends Component {
                   className="distance-workout-form"
                   type="number"
                   min="0"
+                  step="any"
                   value={this.state.distance}
                   onChange={this.update("distance")}
                 />
@@ -147,13 +150,13 @@ export default class WorkoutNew extends Component {
                 <label>Sport</label>
                 <select
                   className="sport-workout-form"
-                  defaultValue={"Run"}
-                  onChange={this.update("workout_type")}
+                  value={this.state.activity_type}
+                  onChange={this.update("activity_type")}
                 >
-                  <option value="Run">Run</option>
-                  <option value="Ride">Ride</option>
-                  <option value="Hike">Hike</option>
-                  <option value="Walk">Walk</option>
+                  <option value="run">Run</option>
+                  <option value="ride">Ride</option>
+                  <option value="hike">Hike</option>
+                  <option value="walk">Walk</option>
                 </select>
                 <label>Date</label>
                 <input
@@ -174,6 +177,7 @@ export default class WorkoutNew extends Component {
                   onChange={this.update("name")}
                 />
                 <label id="name-err"></label>
+                {this.renderErrors()}
               </div>
             </section>
             <hr />

@@ -1,53 +1,44 @@
-class Api::WorkoutsController < ApplicationController
-#   resources :workouts, only: [:index, :show, :create, :update, :destroy]
-    def index
-        if current_user
-            @workouts = current_user.workouts
-        else
-            @workouts = Workout.all
-        end
+class Api::WorkoutsController < Api::BaseController
+  before_action :set_workout, only: [:show, :update, :destroy]
 
-        render "api/workouts/index"
+  def index
+    @workouts = current_user.workouts
+  end
+
+  def show
+  end
+
+  def create
+    @workout = current_user.workouts.new(workout_params)
+
+    if @workout.save
+      render "api/workouts/show"
+    else
+      render json: @workout.errors.full_messages, status: :unprocessable_content
     end
+  end
 
-    def show
-        @workout = Workout.find(params[:id])
+  def update
+    if @workout.update(workout_params)
+      render "api/workouts/show"
+    else
+      render json: @workout.errors.full_messages, status: :unprocessable_content
     end
+  end
 
-    def create
-        @workout = Workout.new(workout_params)
+  def destroy
+    @workout.destroy!
+    render "api/workouts/show"
+  end
 
-        if @workout.save
-            render "api/workouts/show"
-        else
-            render json: @workout.errors.full_messages
-        end
+  private
 
-    end
+  # Looking records up through the user keeps other people's data out of reach.
+  def set_workout
+    @workout = current_user.workouts.find(params[:id])
+  end
 
-    def update
-        @workout = Workout.find(params[:id])
-
-        if @workout.update(workout_params)
-            render "api/workouts/show"
-        else
-            render json: @workout.errors.full_messages
-        end
-    end
-
-    def destroy
-        @workout = Workout.find(params[:id])
-
-        if @workout.destroy
-            render "api/workouts/show"
-        else
-            render json: ["Workout does not exist!"]
-        end
-    end
-
-    private
-    
-    def workout_params
-        params.require(:workout).permit(:user_id, :name, :description, :distance, :time, :elevation, :activity_type, :date_created)
-    end
+  def workout_params
+    params.expect(workout: [:name, :description, :distance, :time, :elevation, :activity_type, :date_created])
+  end
 end

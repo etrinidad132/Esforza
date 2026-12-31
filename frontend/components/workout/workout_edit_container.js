@@ -12,7 +12,8 @@ const mapStateToProps = (state, ownProps) => {
       distance: 0,
       time: 0,
       elevation: 0,
-      workoutType: 'Run',
+      activity_type: 'run',
+      date_created: '',
       description: '',
     }
   }

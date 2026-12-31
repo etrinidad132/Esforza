@@ -14,9 +14,7 @@ const workoutReducer = (state = {}, action) => {
       return Object.assign({}, state, { [action.workout.id]: action.workout });
     case DELETE_WORKOUT:
       newState = Object.assign({}, state);
-      // debugger
       delete newState[action.workoutId];
-      // debugger
       return newState;
     default:
       return state;

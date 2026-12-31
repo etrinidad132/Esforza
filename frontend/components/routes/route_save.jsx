@@ -1,10 +1,9 @@
 import React from 'react';
-import { withRouter } from 'react-router-dom';
+import { withRouter } from "../../util/with_router";
 
 class RouteSave extends React.Component {
     constructor(props) {
         super(props);
-        // debugger
         this.state = {
             user_id: props.currentUser.id,
             name: '',
@@ -21,29 +20,24 @@ class RouteSave extends React.Component {
         this.update = this.update.bind(this);
     }
 
-    handleSubmit(e) {
+    async handleSubmit(e) {
         e.preventDefault();
-        // debugger
-        const that = this;
-        this.props.createRoute(this.state)
-            .then(res => {
-                // debugger
-                that.props.routeInfo.coordinatesArray.forEach(coordinate => {
-                    // debugger
-                    that.props.createLocation({
-                        route_id: res.route.id,
-                        sequence: coordinate.sequence,
-                        lat: coordinate.lat,
-                        lng: coordinate.lng,
-                    })
-                })
-                this.props.closeModal();
-                return res;
-            }).then(res => this.props.history.push(`/routes/${res.route.id}`));
+        const { routeInfo, createLocation, closeModal, history } = this.props;
+        const { route } = await this.props.createRoute(this.state);
+
+        // Rails sent back errors, which the form shows
+        if (!route) return;
+
+        await Promise.all([
+            ...routeInfo.coordinatesArray.map(({ sequence, lat, lng }) =>
+                createLocation({ route_id: route.id, sequence, lat, lng })
+            )
+        ]);
+        closeModal();
+        history.push(`/routes/${route.id}`);
     }
 
     update(field) {
-        // debugger
         return (event) => {
             this.setState({ [field]: event.target.value });
         };
@@ -53,8 +47,8 @@ class RouteSave extends React.Component {
         return (
             <div className="save-errors">
                 {this.props.errors.map((error, i) => (
-                    <ul>
-                        <li key={`error-${i}`}>
+                    <ul key={`error-${i}`}>
+                        <li>
                             {error}
                         </li>
                     </ul>
@@ -84,8 +78,7 @@ class RouteSave extends React.Component {
                                     value={this.state.route_type}
                                     onChange={this.update("route_type")}>
 
-                                    <option defaultValue="road" >Road</option>
-                                    {/* <option value="road" selected>Road</option> */}
+                                    <option value="road">Road</option>
                                     <option value="MTB">MTB</option>
                                     <option value="cyclocross">Cyclocross</option>
                                     <option value="trail">Trail</option>

@@ -11,7 +11,6 @@ export const logoutCurrentUser = () => {
 }
 
 export const receiveErrors = (errorsArray) => {
-    // debugger
     return ({
         type: RECEIVE_SESSION_ERRORS,
         errors: errorsArray
@@ -19,7 +18,6 @@ export const receiveErrors = (errorsArray) => {
 }
 
 const receiveCurrentUser = (user) => {
-    // debugger
     if (user instanceof Array) {
         return receiveErrors(user)
     } else {

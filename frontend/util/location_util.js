@@ -1,44 +1,7 @@
-export const fetchLocations = () => {
-    return ($.ajax({
-        method: "GET",
-        url: `api/locations/`
-    }))
-}
+import { request } from "./api";
 
-export const fetchLocation = (locationId) => {
-    return ($.ajax({
-        method: "GET",
-        url: `api/locations/${locationId}`
-    }))
-}
-
-export const createLocation = (location) => {
-    return ($.ajax({
-        method: "POST",
-        url: `api/locations/`,
-        data: { location }
-    }))
-}
-
-export const updateLocation = (location) => {
-    return ($.ajax({
-        method: "PATCH",
-        url: `api/locations/${location.id}`,
-        data: { location }
-    }))
-}
-
-export const deleteLocation = (locationId) => {
-    return ($.ajax({
-        method: "DELETE",
-        url: `api/locations/${locationId}`
-    }))
-}
-
-export const deleteLocations = (locationIdsArray) => {
-    return ($.ajax({
-        method: "DELETE",
-        url: `/api/locations/delete_multiple`,
-        data: { location_ids: locationIdsArray }
-    }))
-}
+export const fetchLocations = () => request("GET", "/api/locations");
+export const fetchLocation = (id) => request("GET", `/api/locations/${id}`);
+export const createLocation = (location) => request("POST", "/api/locations", { location });
+export const updateLocation = (location) => request("PATCH", `/api/locations/${location.id}`, { location });
+export const deleteLocation = (id) => request("DELETE", `/api/locations/${id}`);

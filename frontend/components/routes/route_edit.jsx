@@ -2,6 +2,7 @@
 import React from "react";
 import Modal from "../modal/modal"
 import { Link } from "react-router-dom";
+import { mapsReady } from "../../util/maps";
 
 class RouteEdit extends React.Component {
     constructor(props) {
@@ -11,6 +12,7 @@ class RouteEdit extends React.Component {
             create: false
         }
 
+        this.mapRef = React.createRef();
         this.markersArray = [];
         this.previousMarkersArray = [];
         this.previousActions = [];
@@ -29,6 +31,7 @@ class RouteEdit extends React.Component {
     }
 
     componentDidMount() {
+        if (!mapsReady()) return;
 
         //pseudo code for future feature
         // let center = { lat: 40.7362791, lng: -73.9941211 }
@@ -39,7 +42,7 @@ class RouteEdit extends React.Component {
 
         const center = { lat: 40.7362791, lng: -73.9941211 }; // NYC a/A Campus, at least I think
 
-        this.map = new google.maps.Map(this.refs.map, {
+        this.map = new google.maps.Map(this.mapRef.current, {
             zoom: 13,
             center: center
         })
@@ -48,27 +51,21 @@ class RouteEdit extends React.Component {
         this.directionsService = new google.maps.DirectionsService;
         this.directionsRenderer = new google.maps.DirectionsRenderer({ map: this.map });
         // const that = this;
-        // debugger
         google.maps.event.addListener(this.map, "click", (event) => {
-            // debugger
             const latLng = { lat: event.latLng.lat(), lng: event.latLng.lng() };
             this.placeMarker(latLng);// places markers on map
         })
 
         this.directionsRenderer.addListener("directions_changed", (that) => {
-            // debugger
             const route = this.markersArray.map(marker => {
                 return ({
                     lat: marker.getPosition().lat(),
-                    lng: marker.getPosition().lat()
+                    lng: marker.getPosition().lng()
                 })
             })
             const elevation = this.elevationService;
             const directions = this.directionsRenderer.getDirections();
-
-            // debugger
             if (directions !== null) {
-                // debugger
                 // this.elevationService.getElevationAlongPath({// asynch request that returns a response, and give it to the callback
                 elevation.getElevationAlongPath({// asynch request that returns a response, and give it to the callback
                     path: route,
@@ -80,18 +77,16 @@ class RouteEdit extends React.Component {
             }
         })
 
-        setTimeout(() => this.props.previousMarkers.sort((x, y) => Math.sign(x.sequence - y.sequence))
-            .forEach(marker => {
-                this.placeMarker({
-                    lat: marker.lat, lng: marker.lng
-                })
-            }), 1500
+        const { routeId } = this.props.match.params;
+        Promise.all([this.props.fetchRoute(routeId), this.props.fetchLocations()]).then(() =>
+            [...this.props.previousMarkers]
+                .sort((x, y) => x.sequence - y.sequence)
+                .forEach(({ lat, lng }) => this.placeMarker({ lat, lng }))
         );
     }
 
     placeMarker(location) {
         // const l = location;
-        // debugger
         const marker = new google.maps.Marker({ position: location });
 
         marker.setMap(this.map);
@@ -120,7 +115,6 @@ class RouteEdit extends React.Component {
 
         this.setState({
             coordinatesArray: this.markersArray.map((marker, index) => {
-                // debugger
                 return ({
                     lat: marker.getPosition().lat(),
                     lng: marker.getPosition().lng(),
@@ -131,7 +125,6 @@ class RouteEdit extends React.Component {
     }
 
     displayRoute(origin, destination, midMarkers, directionsService, directionsRender) {
-        // debugger
         directionsService.route({
             origin: origin,
             destination: destination,
@@ -153,12 +146,10 @@ class RouteEdit extends React.Component {
     }
 
     plotElevation(elevationsArray) {
-        // debugger
         let total = 0;
 
         for (let i = 0; i < elevationsArray.length - 1; i++) {
-            // let current = elevationsArray[i];
-            let current = elevationsArray[1].elevation;
+            let current = elevationsArray[i].elevation;
             let next = elevationsArray[i + 1].elevation;
 
             if (Math.sign(current - next) === -1) {
@@ -170,32 +161,26 @@ class RouteEdit extends React.Component {
             this.setState({
                 elevation: elevation
             })
-            // debugger
             let elevationElement = document.getElementById("elevation");
             elevationElement.innerHTML = (elevation + " " + "ft");
         }
     }
 
     createUrl(directions) {
-        // debugger
         const route = directions.routes[0];
         const overviewPath = route.overview_path;
         let thumbnailUrl = `https://maps.googleapis.com/maps/api/staticmap?size=300x180&markers=label:S%7C${overviewPath[0].lat()},${overviewPath[0].lng()}&markers=label:E%7C${overviewPath[overviewPath.length - 1].lat()},${overviewPath[overviewPath.length - 1].lng()}`;
         const pathColorUrl = `&path=color:0x000033ff|weight:2|`//this works black
         // const pathColorUrl = `&path=color:0x0000ff80|weight:2|`// this works blue
         const overviewPolyline = `enc:${route.overview_polyline}`;
-        const key = `&key=${window.secret}`;
 
-        thumbnailUrl += pathColorUrl + overviewPolyline + key;
-
-        // debugger
+        thumbnailUrl += pathColorUrl + overviewPolyline;
         this.setState({
             thumbnail: thumbnailUrl
         });
     }
 
     calcTotalDistance(directions) {
-        // debugger
         let distance = 0;
         const route = directions.routes[0];
 
@@ -209,7 +194,7 @@ class RouteEdit extends React.Component {
 
         const time = (60 * distanceString / 4.43).toFixed(2);
         this.setState({
-            time: time,
+            time: Math.round(time * 60), // the database stores seconds
             distance: distanceString
         })
 
@@ -222,7 +207,6 @@ class RouteEdit extends React.Component {
     }
 
     timeConverter(timeMinutes) {
-        // debugger
         let sec = timeMinutes % 1;
         let min = Math.floor(timeMinutes % 60);
         const hour = Math.floor(timeMinutes / 60);
@@ -241,7 +225,7 @@ class RouteEdit extends React.Component {
     }
 
     clear() {
-        if (this.markersArray === 0) {
+        if (this.markersArray.length === 0) {
             return;
         }
         this.previousMarkersArray = [];
@@ -249,7 +233,6 @@ class RouteEdit extends React.Component {
     }
 
     undo() {
-        // debugger
         let lastMarker = this.markersArray[this.markersArray.length - 1];
 
         if (!lastMarker) {
@@ -278,7 +261,6 @@ class RouteEdit extends React.Component {
     }
 
     redo() {
-        // debugger
         if (this.previousMarkersArray.length === 0) {
             return;
         }
@@ -299,19 +281,17 @@ class RouteEdit extends React.Component {
     }
     //refactor this/////////////////////
     save(e) {
-        // debugger
         e.preventDefault();
         this.props.openModal("updateRoute"); // open's the Edit Route Modal
         ///////////////////////////////
     }
 
     clearStatistics() {
-        // debugger
         document.getElementById("time").innerHTML = "";
         document.getElementById("distance").innerHTML = "";
         document.getElementById("elevation").innerHTML = "";
         this.directionsRenderer.set("directions", null);
-        this.markersArray.pop().setMap(null);
+        this.markersArray.forEach(marker => marker.setMap(null));
         this.markersArray = [];
         this.setState({
             create: false
@@ -320,7 +300,6 @@ class RouteEdit extends React.Component {
 
 
     render() {
-        // debugger
         return (
             <div>
                 <Modal routeInfo={this.state} prevRoute={this.props.currentRoute} previousMarkers={this.props.previousMarkers} />
@@ -339,17 +318,17 @@ class RouteEdit extends React.Component {
                     <div className="route-toolbar">
                         <div className="route-toolbar-left">
 
-                            <div className="toolbar-btn" onClick={this.undo}>{/* undo the previous placed marker */}
+                            <div className="toolbar-btn" onClick={this.undo}>
                                 <div className="toolbar-btn-icon">
-                                    <i className="fas fa-undo-alt"></i>{/* see if you can find a different undo button during styling */}
+                                    <i className="fas fa-undo-alt"></i>
                                 </div>
 
                                 <div className="toolbar-btn-label">Undo</div>
                             </div>
 
-                            <div className="toolbar-btn" onClick={this.redo}>{/* replaces the previously undone marker */}
+                            <div className="toolbar-btn" onClick={this.redo}>
                                 <div className="toolbar-btn-icon">
-                                    <i className="fas fa-redo-alt"></i>{/* see if you can find a different redo button during styling */}
+                                    <i className="fas fa-redo-alt"></i>
                                 </div>
 
                                 <div className="toolbar-btn-label">Redo</div>
@@ -357,7 +336,7 @@ class RouteEdit extends React.Component {
 
                             <div className='toolbar-btn' onClick={this.clear}>
                                 <div className='toolbar-btn-icon'>
-                                    <i className="fas fa-times"></i>{/* see if you can find a different times button during styling */}
+                                    <i className="fas fa-times"></i>
                                 </div>
 
                                 <div className='toolbar-btn-label'>Clear</div>
@@ -368,14 +347,16 @@ class RouteEdit extends React.Component {
                             <button
                                 className={"btn" + (!this.state.create ? " " + "disabled" : " ")}
                                 disabled={!this.state.create}
-                                onClick={this.save}>Save Changes{/* updates route to the database */}
+                                onClick={this.save}>Save Changes
                             </button>
                         </div>
 
                     </div>
                 </div>
 
-                <div id="map" ref='map'></div>{/* this is too create an object for the map to hook on to */}
+                <div id="map" ref={this.mapRef}>
+                    {!mapsReady() && <p className="map-unavailable">The map is unavailable right now.</p>}
+                </div>
                 <div id="stat-panel">
                     <ul className="statistics">
                         <label>Estimated Moving Time

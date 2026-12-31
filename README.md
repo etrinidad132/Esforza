@@ -1,11 +1,11 @@
 # **ESFORZA**
 
 
-[ESFORZA](https://esforza.herokuapp.com/) is an application that is specialized for tracking outdoor activities such as cycling and running. It is based on the app [Strava](https://www.strava.com/). Due to the ten day time constraint, it was not viable to clone every feature from [Strava](https://www.strava.com/). I focused on a few cornerstone features. It has the functionality to create routes by placing markers on a map, give the user the best route between the points, and give the user useful information. Information such as estimated time, distance, and elevation. I will come back to this project in order to add even more features.
+ESFORZA is an application that is specialized for tracking outdoor activities such as cycling and running. It is based on the app [Strava](https://www.strava.com/). Due to the ten day time constraint, it was not viable to clone every feature from [Strava](https://www.strava.com/). I focused on a few cornerstone features. It has the functionality to create routes by placing markers on a map, give the user the best route between the points, and give the user useful information. Information such as estimated time, distance, and elevation. I will come back to this project in order to add even more features.
 
 ## Technologies
 ------------------------------------------------------------
-[ESFORZA](https://esforza.herokuapp.com/) leverages the awesome Ruby on Rails backend framework using PostgreSQL as the database. Also uses the JavaScript React-Redux in order to interface with the frontend.
+ESFORZA leverages the awesome Ruby on Rails backend framework using PostgreSQL as the database. Also uses the JavaScript React-Redux in order to interface with the frontend.
 
 This project also used the Google Maps JavaScript API. As well as other sub-API that enhance the functionality of the Maps API. Those were the Maps Directions API, Maps Elevation API, Static Maps API, and a couple others.
 
@@ -68,7 +68,7 @@ calcTotalDistance(directions) {
 
         const time = (60 * distanceString / 4.43).toFixed(2);
         this.setState({
-            time: time,
+            time: Math.round(time * 60), // the database stores seconds
             distance: distanceString
         })
 
@@ -79,3 +79,21 @@ calcTotalDistance(directions) {
         timeElement.innerHTML = this.timeConverter(time); // formats time so that it appears nicer in the browser
     }
 ```
+
+## Run it locally
+
+You need Ruby 3.3.6, Node 20 or newer, and PostgreSQL.
+
+```
+bundle install
+npm install
+npm run build
+bin/rails db:setup
+GOOGLE_MAPS_KEY=your-key bin/rails server
+```
+
+The app also runs without a key, but the maps stay blank. Run the tests with `bin/rails test`.
+
+## Deploy
+
+Set `DATABASE_URL`, `SECRET_KEY_BASE` and `GOOGLE_MAPS_KEY` as environment variables on the host. `bin/rails assets:precompile` also builds the React bundle.

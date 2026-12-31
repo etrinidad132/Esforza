@@ -4,7 +4,6 @@ import { login } from "../../actions/session_actions"
 import { clearErrors } from '../../actions/error_actions';
 
 const mapStateToProps = (state, ownProps) => { //state.errors.session.errors = array
-    // debugger
     return ({
         errors: state.errors.session,
         formType: "login"

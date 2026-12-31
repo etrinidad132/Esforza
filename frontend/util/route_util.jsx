@@ -1,42 +1,14 @@
 import React from "react";
-import { withRouter, Route, Redirect } from "react-router-dom";
-import { connect } from "react-redux";
+import { Navigate } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { withRouter } from "./with_router";
 
-const Auth = ({ component: Component, path, loggedIn, exact }) => (
-    <Route
-        path={path}
-        exact={exact}
-        render={props =>
-            !loggedIn ? <Component {...props} /> : <Redirect to="/dashboard" />
-        }
-    />
+const useLoggedIn = () => useSelector((state) => Boolean(state.session.id));
+
+export const AuthRoute = withRouter(({ component: Component, ...props }) =>
+  useLoggedIn() ? <Navigate to="/dashboard" replace /> : <Component {...props} />
 );
 
-const Protected = ({ loggedIn, path, component: Component }) => {
-    return (
-        <Route
-            path={path}
-            render={(props) => {
-                return (
-                    loggedIn ? <Component {...props} /> : <Redirect to="/signup" />
-                )
-            }} />
-    )
-}
-
-const mapStateToProps = state => {
-    return { loggedIn: Boolean(state.session.id) };
-};
-
-export const AuthRoute = withRouter(
-    connect(
-        mapStateToProps,
-        null
-    )(Auth)
-);
-
-export const ProtectedRoute = withRouter(
-    connect(
-        mapStateToProps
-    )(Protected)
+export const ProtectedRoute = withRouter(({ component: Component, ...props }) =>
+  useLoggedIn() ? <Component {...props} /> : <Navigate to="/signup" replace />
 );

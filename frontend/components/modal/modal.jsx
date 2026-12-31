@@ -18,11 +18,9 @@ class Modal extends React.Component {
 
         switch (this.props.modal) {
             case 'saveRoute':
-                // debugger
                 this.component = <RouteSaveContainer routeInfo={this.props.routeInfo} />;
                 break;
             case 'updateRoute':
-                // debugger
                 this.component = <RouteUpdateContainer
                     routeInfo={this.props.routeInfo}
                     prevRoute={this.props.prevRoute}
@@ -33,7 +31,7 @@ class Modal extends React.Component {
         }
 
         return (
-            <div className="modal-background" onClick={closeModal}>
+            <div className="modal-background" onClick={this.props.closeModal}>
                 <div className="modal-child" onClick={e => e.stopPropagation()}>
                     {this.component}
                 </div>

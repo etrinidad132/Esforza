@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import MiniMap from "./mini_map";
+import { formatDate, formatTime } from "../../util/format";
 
 class RouteShow extends React.Component {
     constructor(props) {
@@ -9,9 +10,6 @@ class RouteShow extends React.Component {
             locations: this.props.locations
         }
         this.route = this.props.route;
-
-        this.timeConverter = this.timeConverter.bind(this);
-        this.dateConverter = this.dateConverter.bind(this);
         this.capitalize = this.capitalize.bind(this);
     }
 
@@ -27,39 +25,7 @@ class RouteShow extends React.Component {
         }
     }
 
-    timeConverter(seconds) {
-        let secText = seconds % 60;
-        let minText = Math.floor(seconds % 3600 / 60);
-        const hourText = Math.floor(seconds / 3600);
 
-        if (secText < 10) {
-            secText = `0${secText}`;
-        }
-
-        if (hourText >= 1 && minText < 10) {
-            minText = `0${minText}`;
-        }
-
-        return ((hourText >= 1) ? `${hourText}:${minText}:${secText}` : `${minText}:${secText}`);
-    }
-
-    dateConverter(date) {
-        const months = {
-            '01': 'January',
-            '02': 'Febuary',
-            '03': 'March',
-            '04': 'April',
-            '05': 'May',
-            '06': 'June',
-            '07': 'July',
-            '08': 'August',
-            '09': 'September',
-            '10': 'October',
-            '11': 'November',
-            '12': 'December',
-        };
-        return (`${months[date.slice(5, 7)]} ${date.slice(8, 10)}, ${date.slice(0, 4)}`);
-    }
 
     userFlair() {
         return (
@@ -75,7 +41,6 @@ class RouteShow extends React.Component {
     }
 
     render() {
-        // debugger
         let output = (this.props.route === undefined) ? null : (
             <div className="route-show-content">
                 <div className="route-show-header">
@@ -86,6 +51,7 @@ class RouteShow extends React.Component {
                     <section className="minimap">
                         <MiniMap
                             route={this.props.route}
+                            fetchLocations={this.props.fetchLocations}
                             locations={Object.values(this.props.locations)}>
                         </MiniMap>
                     </section>
@@ -94,7 +60,7 @@ class RouteShow extends React.Component {
                             {this.userFlair()}
                             <section className="username">
                                 By {this.props.user.username}
-                                <h3>Created on {this.dateConverter(this.props.route.created_at)}</h3>
+                                <h3>Created on {formatDate(this.props.route.created_at, { dateStyle: "long" })}</h3>
                             </section>
                         </div>
                         <hr className='hr' />
@@ -116,7 +82,7 @@ class RouteShow extends React.Component {
                         </div>
                         <div className="statistics-two">
                             <h3>Est. Moving Time</h3>
-                            <h2>{this.timeConverter(this.props.route.time)}</h2>
+                            <h2>{formatTime(this.props.route.time)}</h2>
                         </div>
                         <hr />
                     </section>

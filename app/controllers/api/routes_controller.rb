@@ -1,58 +1,44 @@
-class Api::RoutesController < ApplicationController
-    # resources :routes, only: [:index, :show, :create, :update, :destroy]
-    def index
-        # For Testing
-        # debugger
-        if current_user
-            @routes = current_user.routes
-        else
-            @routes = Route.all
-        end
-        #
-        # @routes = Route.all
+class Api::RoutesController < Api::BaseController
+  before_action :set_route, only: [:show, :update, :destroy]
 
-        render "api/routes/index"
+  def index
+    @routes = current_user.routes
+  end
+
+  def show
+  end
+
+  def create
+    @route = current_user.routes.new(route_params)
+
+    if @route.save
+      render "api/routes/show"
+    else
+      render json: @route.errors.full_messages, status: :unprocessable_content
     end
+  end
 
-    def show
-        @route = Route.find(params[:id])
+  def update
+    if @route.update(route_params)
+      render "api/routes/show"
+    else
+      render json: @route.errors.full_messages, status: :unprocessable_content
     end
+  end
 
-    def create
-        # debugger
-         @route = Route.new(route_params)
+  def destroy
+    @route.destroy!
+    render "api/routes/show"
+  end
 
-        if @route.save
-            render "api/routes/show"
-        else
-            render json: @route.errors.full_messages
-        end
-    end
+  private
 
-    def update
-        @route = Route.find(params[:id])
-        # debugger
-        if @route.update(route_params)
-            render "api/routes/show"
-        else
-            render json: @route.errors.full_messages
-        end
-        
-    end
+  # Looking records up through the user keeps other people's data out of reach.
+  def set_route
+    @route = current_user.routes.find(params[:id])
+  end
 
-    def destroy
-        @route = Route.find(params[:id])
-        if @route.destroy
-            # render json: {}
-            render "api/routes/show"
-        else
-            render json: ["Route does not exist!"], status: 404
-        end
-    end
-
-    private
-
-    def route_params
-        params.require(:route).permit(:user_id, :name, :description, :distance, :time, :elevation, :activity_type, :route_type, :thumbnail)
-    end
+  def route_params
+    params.expect(route: [:name, :description, :distance, :time, :elevation, :activity_type, :route_type, :thumbnail])
+  end
 end

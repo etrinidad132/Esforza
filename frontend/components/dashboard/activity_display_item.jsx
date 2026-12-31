@@ -1,53 +1,14 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { formatDate, formatTime } from "../../util/format";
 
 class ActivityDisplayItem extends React.Component {
   constructor(props) {
     super(props);
-
-    this.timeConverter = this.timeConverter.bind(this);
-    this.dateConverter = this.dateConverter.bind(this);
     this.userFlair = this.userFlair.bind(this);
   }
 
-  timeConverter(seconds) {
-    let secText = seconds % 60;
-    let minText = Math.floor((seconds % 3600) / 60);
-    const hourText = Math.floor(seconds / 3600);
 
-    if (secText < 10) {
-      secText = `0${secText}`;
-    }
-
-    if (hourText >= 1 && minText < 10) {
-      minText = `0${minText}`;
-    }
-
-    return hourText >= 1
-      ? `${hourText}:${minText}:${secText}`
-      : `${minText}:${secText}`;
-  }
-
-  dateConverter(date) {
-    const months = {
-      "01": "January",
-      "02": "Febuary",
-      "03": "March",
-      "04": "April",
-      "05": "May",
-      "06": "June",
-      "07": "July",
-      "08": "August",
-      "09": "September",
-      "10": "October",
-      "11": "November",
-      "12": "December",
-    };
-    return `${months[date.slice(5, 7)]} ${date.slice(8, 10)}, ${date.slice(
-      0,
-      4
-    )}`;
-  }
 
   userFlair() {
     return (
@@ -75,7 +36,7 @@ class ActivityDisplayItem extends React.Component {
                 {this.props.user.username}
               </h2>
               <label>
-                {this.dateConverter(this.props.activity.updated_at)}
+                {formatDate(this.props.activity.updated_at, { dateStyle: "long" })}
               </label>
             </header>
             <div className="activity-feed-item-name">
@@ -100,7 +61,7 @@ class ActivityDisplayItem extends React.Component {
               </section>
               <section>
                 <label>Time</label>
-                <h3>{this.timeConverter(this.props.activity.time)}</h3>
+                <h3>{formatTime(this.props.activity.time)}</h3>
               </section>
             </div>
           </section>

@@ -1,26 +1,9 @@
-# == Schema Information
-#
-# Table name: users
-#
-#  id              :bigint           not null, primary key
-#  username        :string           not null
-#  fname           :string
-#  lname           :string
-#  gender          :string
-#  location        :integer
-#  session_token   :string           not null
-#  password_digest :string           not null
-#  created_at      :datetime         not null
-#  updated_at      :datetime         not null
-#  birthday        :string
-#
+owner:
+  username: owner
+  session_token: owner-token
+  password_digest: <%= BCrypt::Password.create("password", cost: 4) %>
 
-# This model initially had no columns defined. If you add columns to the
-# model remove the '{}' from the fixture names and add the columns immediately
-# below each fixture, per the syntax in the comments below
-#
-one: {}
-# column: value
-#
-two: {}
-# column: value
+stranger:
+  username: stranger
+  session_token: stranger-token
+  password_digest: <%= BCrypt::Password.create("password", cost: 4) %>

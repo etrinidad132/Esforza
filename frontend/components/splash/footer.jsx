@@ -14,6 +14,7 @@ export default () => {
                         <a
                             href="https://github.com/etrinidad132/"
                             target="_blank"
+                rel="noopener noreferrer"
                             className="personal-adver">
                             GITHUB
                             </a>

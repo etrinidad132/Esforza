@@ -1,36 +1,7 @@
-export const receiveWorkouts = () => {
-  return $.ajax({
-    method: "GET",
-    url: "/api/workouts",
-  });
-};
+import { request } from "./api";
 
-export const receiveWorkout = (workoutId) => {
-  return $.ajax({
-    method: "GET",
-    url: `/api/workouts/${workoutId}`,
-  });
-};
-
-export const createWorkout = (workout) => {
-  return $.ajax({
-    method: "POST",
-    url: "/api/workouts/",
-    data: { workout: workout },
-  });
-};
-
-export const updateWorkout = (workout) => {
-  return $.ajax({
-    method: "PATCH",
-    url: `/api/workouts/${workout.id}`,
-    data: { workout: workout },
-  });
-};
-
-export const destroyWorkout = (workoutId) => {
-  return $.ajax({
-    method: "DELETE",
-    url: `/api/workouts/${workoutId}`,
-  });
-};
+export const receiveWorkouts = () => request("GET", "/api/workouts");
+export const receiveWorkout = (id) => request("GET", `/api/workouts/${id}`);
+export const createWorkout = (workout) => request("POST", "/api/workouts", { workout });
+export const updateWorkout = (workout) => request("PATCH", `/api/workouts/${workout.id}`, { workout });
+export const destroyWorkout = (id) => request("DELETE", `/api/workouts/${id}`);

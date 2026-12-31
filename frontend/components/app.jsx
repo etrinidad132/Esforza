@@ -1,5 +1,5 @@
 import React from "react";
-import { Route, Switch } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import Splash from "./splash/splash";
 import NavBarContainer from "./navbar/navbar_container";
 import DashboardContainer from "./dashboard/dashboard_container"
@@ -15,33 +15,27 @@ import WorkoutShowContainer from "./workout/workout_show_container";
 import WorkoutEditContainer from "./workout/workout_edit_container";
 import WorkoutIndexContainer from "./workout/workout_index_container";
 import { AuthRoute, ProtectedRoute } from "../util/route_util";
-// import Modal from "./modal/modal";
 
 const App = () => {
     return (
         <>
             <NavBarContainer />
-            <Switch>
-                <AuthRoute exact path="/" component={Splash} />
-                <ProtectedRoute path="/dashboard" component={DashboardContainer} />
-                <ProtectedRoute path="/routes/edit/:routeId" component={RouteEditContainer} />
-                <ProtectedRoute path="/routes/new" component={RouteNewContainer} />
-                <ProtectedRoute path="/routes/:routeId" component={RouteShowContainer} />
-                <ProtectedRoute path="/routes" component={RouteIndexContainer} />
-                <ProtectedRoute path="/routes" component={RouteIndexContainer} />
-                <ProtectedRoute path="/training/edit/:workoutId" component={WorkoutEditContainer} />
-                <ProtectedRoute path="/training/new" component={WorkoutNewContainer} />
-                <ProtectedRoute path="/training/:workoutId" component={WorkoutShowContainer} />
-                <ProtectedRoute path="/training/" component={WorkoutIndexContainer} />
-
-                <AuthRoute path="/login" component={LoginFormContainer} />
-                {/* <Route exact path="/login" component={LoginFormContainer} /> */}
-                <AuthRoute path="/signup" component={SignupFormContainer} />
-                {/* <Route exact path="/signup" component={SignupFormContainer} /> */}
-            </Switch>
-                <SignupModalContainer />
-                {/* <Modal /> */}
-
+            <Routes>
+                <Route path="/" element={<AuthRoute component={Splash} />} />
+                <Route path="/dashboard" element={<ProtectedRoute component={DashboardContainer} />} />
+                <Route path="/routes" element={<ProtectedRoute component={RouteIndexContainer} />} />
+                <Route path="/routes/new" element={<ProtectedRoute component={RouteNewContainer} />} />
+                <Route path="/routes/edit/:routeId" element={<ProtectedRoute component={RouteEditContainer} />} />
+                <Route path="/routes/:routeId" element={<ProtectedRoute component={RouteShowContainer} />} />
+                <Route path="/training" element={<ProtectedRoute component={WorkoutIndexContainer} />} />
+                <Route path="/training/new" element={<ProtectedRoute component={WorkoutNewContainer} />} />
+                <Route path="/training/edit/:workoutId" element={<ProtectedRoute component={WorkoutEditContainer} />} />
+                <Route path="/training/:workoutId" element={<ProtectedRoute component={WorkoutShowContainer} />} />
+                <Route path="/login" element={<AuthRoute component={LoginFormContainer} />} />
+                <Route path="/signup" element={<AuthRoute component={SignupFormContainer} />} />
+                <Route path="*" element={<ProtectedRoute component={DashboardContainer} />} />
+            </Routes>
+            <SignupModalContainer />
         </>
     );
 }

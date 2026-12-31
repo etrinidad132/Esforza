@@ -1,5 +1,6 @@
 import React, { Component } from "react";
 import { Link } from "react-router-dom";
+import { formatDate, formatTime } from "../../util/format";
 
 export default class WorkoutIndexItem extends Component {
   constructor(props) {
@@ -7,35 +8,11 @@ export default class WorkoutIndexItem extends Component {
     this.handleDelete = this.handleDelete.bind(this);
   }
 
-  displayTime(seconds) {
-    let hour = Math.floor(seconds / 3600);
-    let min = Math.floor((seconds % 3600) / 60);
-    let sec = seconds % 60;
-    if (sec < 10) sec = `0${sec}`;
-    if (hour >= 1 && min < 10) min = `0${min}`;
-    return hour >= 1 ? `${hour}:${min}:${sec}` : `${min}:${sec}`;
-  }
 
   handleDelete() {
     this.props.deleteWorkout(this.props.workout.id);
   }
 
-  displayDate(inputDate) {
-    let result = [];
-    let date = new Date(inputDate);
-    const days = {
-      0: "Mon",
-      1: "Tue",
-      2: "Wed",
-      3: "Thu",
-      4: "Fri",
-      5: "Sat",
-      6: "Sun",
-    };
-    result.push(days[date.getDay()]);
-    result.push(inputDate.split("-").reverse().join("/"));
-    return result.join(", ");
-  }
 
   render() {
     const {
@@ -56,12 +33,12 @@ export default class WorkoutIndexItem extends Component {
         }
       >
         <td className="table-type">{activity_type}</td>
-        <td className="table-date">{this.displayDate(date_created)}</td>
+        <td className="table-date">{formatDate(date_created, { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric" })}</td>
         <td className="table-string">
           <Link to={`/training/${id}`}>{name}</Link>
         </td>
         <td className="table-number">
-          <h3>{this.displayTime(time)}</h3>
+          <h3>{formatTime(time)}</h3>
         </td>
         <td className="table-number">
           <h3>{distance} mile</h3>

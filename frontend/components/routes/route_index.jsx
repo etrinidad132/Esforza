@@ -11,43 +11,23 @@ class RouteIndex extends React.Component {
     }
 
     componentDidMount() {
-        // debugger
         this.props.fetchRoutes()
         this.props.fetchLocations()
     }
     
     // componentDidUpdate() {
-    //     debugger
     //     this.props.fetchRoutes()
     // }
 
     // componentWillUpdate() {
-    //     debugger
     //     this.props.fetchRoutes()
     // }
 
 
-    timeConverter() {
-        let secText = seconds % 60;
-        let minText = Math.floor(seconds % 3600 / 60);
-        const hourText = Math.floor(seconds / 3600);
-
-        if (secText < 10) {
-            secText = `0${secText}`;
-        }
-
-        if (hourText >= 1 && minText < 10) {
-            minText = `0${minText}`;
-        }
-
-        return ((hourText >= 1) ? `${hourText}:${minText}:${secText}` : `${minText}:${secText}`);
-    }
 
     // deleteRender(routeId) {
-    //     debugger
     //     return ((routeId) => {
     //         this.setState({ state: this.state })
-    //         debugger
     //         return (this.props.destroyRoute(routeId))
     //     })
     // }

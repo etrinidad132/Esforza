@@ -4,7 +4,6 @@ import { fetchRoute } from "../../actions/route_actions";
 import { fetchLocations } from "../../actions/location_actions";
 
 const mapStateToProps = (state, ownProps) => {
-    // debugger
     const route = state.entities.routes[ownProps.match.params.routeId];
     let user = {};
     let locations = [];
@@ -13,7 +12,6 @@ const mapStateToProps = (state, ownProps) => {
         user = { username: "" };
     } else {
         user = state.entities.users[route.user_id]
-        // debugger
         locations = Object.values(state.entities.locations);
         locations.filter(location => {
             return location.route_id === parseInt(ownProps.match.params.routeId);

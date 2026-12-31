@@ -1,5 +1,6 @@
 import React from "react";
-import { withRouter } from "react-router-dom";
+import { withRouter } from "../../util/with_router";
+import { mapsReady } from "../../util/maps";
 
 class MiniMap extends React.Component {
     constructor(props) {// (markers = Object.values(locations))
@@ -13,6 +14,7 @@ class MiniMap extends React.Component {
         this.displayRoute = this.displayRoute.bind(this);
     }
     componentDidMount() {
+        if (!mapsReady()) return;
         const mapElement = document.getElementById("minimap");
         const center = { lat: 40.7362791, lng: -73.9941211 }; // NYC a/A Campus
 
@@ -22,35 +24,26 @@ class MiniMap extends React.Component {
         })
         this.directionsService = new google.maps.DirectionsService;
         this.directionsRenderer = new google.maps.DirectionsRenderer({ map: this.map });
-
-        // debugger
         // setTimeout(() => {
         //     this.props.locations.filter(location => location.route_id === parseInt(this.props.match.params.routeId))
         //     .sort((x, y) => Math.sign(x.order > y.order))
         //     .forEach(marker => {
-        //         debugger
         //         this.placeMarker({
         //             lat: marker.lat, lng: marker.lng
         //         })
         //     })
         // }, 1200);
-        setTimeout(() => {
-            const filtered = this.props.locations.filter(location => location.route_id === parseInt(this.props.match.params.routeId))
-            // debugger
-            filtered.sort((x, y) => Math.sign(x.order > y.order))
-            .forEach(marker => {
-                // debugger
-                this.placeMarker({
-                    lat: marker.lat, lng: marker.lng
-                })
-            })
-        }, 1200);
+        const routeId = Number(this.props.match.params.routeId);
+        this.props.fetchLocations().then(() =>
+            this.props.locations
+                .filter(location => location.route_id === routeId)
+                .sort((x, y) => x.sequence - y.sequence)
+                .forEach(({ lat, lng }) => this.placeMarker({ lat, lng }))
+        );
         // setTimeout(() => this.props.locations.filter(marker => {
-        //     debugger
         //     const that = this
         //     return (marker.route_id === parseInt(that.props.match.params.routeId))
         //         .sort((x, y) => Math.sign(x - y)).forEach(marker => {
-        //             debugger
         //             return (that.placeMarker({// make this first
         //                 lat: marker.lat,
         //                 lng: marker.lng
@@ -60,7 +53,6 @@ class MiniMap extends React.Component {
     }
 
     componentDidUpdate(prevProps) {
-        // debugger
         if (prevProps.markers !== this.props.markers) {
             this.setState({ markers: this.props.markers })
         }
@@ -68,7 +60,6 @@ class MiniMap extends React.Component {
 
     placeMarker(location) {
         // const l = location;
-        // debugger
         const marker = new google.maps.Marker({ position: location });
 
         marker.setMap(this.map);
@@ -94,7 +85,6 @@ class MiniMap extends React.Component {
     }
 
     displayRoute(origin, destination, midMarkers, directionsService, directionsRender) {
-        // debugger
         directionsService.route({
             origin: origin,
             destination: destination,
@@ -106,7 +96,6 @@ class MiniMap extends React.Component {
         },
 
             (response, status) => {// callback
-                // debugger
                 if (status === "OK") {
                     directionsRender.setDirections(response)
                 } else {
@@ -117,7 +106,9 @@ class MiniMap extends React.Component {
 
     render() {
         return (
-            <div id="minimap"></div>
+            <div id="minimap">
+                {!mapsReady() && <p className="map-unavailable">The map is unavailable right now.</p>}
+            </div>
         )
     }
 }

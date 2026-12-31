@@ -5,7 +5,6 @@ import { fetchRoute } from '../../actions/route_actions';
 import { fetchLocations } from '../../actions/location_actions';
 
 const mapStateToProps = (state, ownProps) => {
-    // debugger
     const id = ownProps.match.params.routeId;
     const markers = Object.values(state.entities.locations);
     const previousMarkers = markers.filter(marker => marker.route_id === parseInt(id))

@@ -14,7 +14,6 @@ const receiveRoutes = (routes) => {
 }
 
 const receiveRoute = (route) => {
-    // debugger
     if (route instanceof Array) {
         return ({
             type: RECEIVE_ROUTE_CRUD_ERRORS,
@@ -29,7 +28,6 @@ const receiveRoute = (route) => {
 }
 
 const deleteRoute = (routeId) => {
-    // debugger
     return ({
         type: DELETE_ROUTE,
         routeId: routeId
@@ -37,17 +35,9 @@ const deleteRoute = (routeId) => {
 }
 
 const receiveErrors = (error) => {
-    // debugger
     return ({
         type: RECEIVE_ROUTE_ERROR,
         error: error
-    })
-}
-const receiveCrudErrors = (errorsArray) => {
-    // debugger
-    return ({
-        type: RECEIVE_ROUTE_CRUD_ERRORS,
-        errors: errorsArray
     })
 }
 
@@ -60,40 +50,10 @@ export const fetchRoute = (routeId) => (dispatch) => APIUtil.receiveRoute(routeI
     .then(route => dispatch(receiveRoute(route)), err => dispatch(receiveErrors(err.statusText)));
 
 export const createRoute = (route) => (dispatch) => APIUtil.createRoute(route)
-    .then(route => dispatch(receiveRoute(route)), err => dispatch(receiveErrors(err.statusText)));
+    .then(route => dispatch(receiveRoute(route)), err => dispatch({ type: RECEIVE_ROUTE_CRUD_ERRORS, errors: err.responseJSON }));
 
 export const updateRoute = (route) => (dispatch) => APIUtil.updateRoute(route)
-    .then(route => dispatch(receiveRoute(route)), err => dispatch(receiveErrors(err.statusText)));
+    .then(route => dispatch(receiveRoute(route)), err => dispatch({ type: RECEIVE_ROUTE_CRUD_ERRORS, errors: err.responseJSON }));
 
 export const destroyRoute = (routeId) => (dispatch) => APIUtil.destroyRoute(routeId)
     .then(route => dispatch(deleteRoute(route.id)), err => dispatch(receiveErrors(err.statusText)));
-
-// destroyRoute debugging
-
-// export const destroyRoute = (routeId) => (dispatch) => {
-//     debugger
-//     return (APIUtil.destroyRoute(routeId)).then(route =>{
-//         debugger
-//         return(dispatch.deleteRoute(route.id))
-//     })
-// }
-
-// Error debugging
-
-// export const createRoute = (route) => (dispatch) => APIUtil.createRoute(route)
-//     .then((route) => {
-//         debugger
-//         return dispatch(receiveRoute(route))
-//     },
-
-//         (err) => {
-//             // debugger
-//             return dispatch(receiveErrors(err.statusText));
-//         })
-
-// export const fetchRoute = (routeId) => (dispatch) => APIUtil.receiveRoute(routeId)
-//     .then(route => dispatch(receiveRoute(route)),
-//         (err) => {
-//             debugger
-//            return dispatch(receiveErrors(err.statusText));
-//     }) 

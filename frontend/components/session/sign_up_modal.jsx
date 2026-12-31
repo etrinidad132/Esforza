@@ -25,7 +25,6 @@ class SignupModal extends React.Component {
     }
 
     handleSubmit(e) {
-        // debugger
         e.preventDefault();
         const user = Object.assign({}, this.props.user, this.state);
         this.props.updateUser(user)// will be called
@@ -44,9 +43,7 @@ class SignupModal extends React.Component {
     }
 
     render() {
-        // debugger
         if (!this.props.modal) {
-            // debugger
             return null
         } else if (this.props.modal !== "sign up") {
             return null;

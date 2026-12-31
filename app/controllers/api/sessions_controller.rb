@@ -1,30 +1,23 @@
-class Api::SessionsController < ApplicationController
-    ## For testing purposes only
-    skip_before_action :verify_authenticity_token
-    ##
+class Api::SessionsController < Api::BaseController
+  skip_before_action :require_logged_in, only: :create
 
-    def create
-        @user = User.find_by_credentials(
-            params[:user][:username],
-            params[:user][:password]
-        )
+  rate_limit to: 20, within: 1.minute, only: :create,
+    with: -> { render json: ["Too many attempts. Try again in a minute."], status: :too_many_requests }
 
-        if @user
-            login(@user)
-            render "api/users/show"
-        else
-            render json: ["Incorrect Username or Password!"]
-        end
+  def create
+    credentials = params.expect(user: [:username, :password])
+    @user = User.find_by_credentials(credentials[:username], credentials[:password])
+
+    if @user
+      login(@user)
+      render "api/users/show"
+    else
+      render json: ["Incorrect Username or Password!"], status: :unauthorized
     end
+  end
 
-    def destroy
-        if current_user
-            logout
-             #   render json: {message: "Logout Successful!"}
-            render json: {}
-        else
-            render json: ["No User is Logged in"], status: 404
-        end
-    end
-
+  def destroy
+    logout
+    render json: {}
+  end
 end

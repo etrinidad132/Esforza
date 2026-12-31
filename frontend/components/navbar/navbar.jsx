@@ -1,5 +1,6 @@
 import React from "react";
-import { Link, withRouter } from "react-router-dom";
+import { Link } from "react-router-dom";
+import { withRouter } from "../../util/with_router";
 
 class NavBar extends React.Component {
   constructor(props) {
@@ -8,14 +9,13 @@ class NavBar extends React.Component {
   }
 
   logout(e) {
-    e.preventDefault;
+    e.preventDefault();
     this.props.logout();
   }
 
   render() {
     const newRoute = "/routes/new";
     const editRoute = "/routes/edit/";
-    // debugger
     if (
       this.props.location.pathname.includes(newRoute) ||
       this.props.location.pathname.includes(editRoute)
@@ -30,6 +30,7 @@ class NavBar extends React.Component {
           <a
             className="personal"
             target="_blank"
+                rel="noopener noreferrer"
             href="https://github.com/etrinidad132/"
           >
             My GitHub Profile

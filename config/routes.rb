@@ -1,18 +1,13 @@
 Rails.application.routes.draw do
-  # For details on the DSL available within this file, see http://guides.rubyonrails.org/routing.html
-
   root to: "static_pages#root"
 
+  get "up" => "rails/health#show", as: :rails_health_check
+
   namespace :api, defaults: { format: :json } do
-    resources :users, only: [:index, :create, :update, :show]
+    resources :users, only: [:create, :update, :show]
     resources :routes, only: [:index, :show, :create, :update, :destroy]
     resources :workouts, only: [:index, :show, :create, :update, :destroy]
-    resources :locations, only: [:index, :show, :create, :update, :destroy] do
-      collection do
-        delete :delete_multiple, to: "locations#delete_multiple"
-        
-      end
-    end
+    resources :locations, only: [:index, :show, :create, :update, :destroy]
     resource :session, only: [:create, :destroy]
   end
 end

@@ -1,10 +1,9 @@
 import React from 'react';
-import { withRouter } from 'react-router-dom';
+import { withRouter } from "../../util/with_router";
 
 class RouteUpdate extends React.Component {
     constructor(props) {
         super(props);
-        // debugger
         this.state = {
             id: props.prevRoute.id,
             user_id: props.currentUser.id,
@@ -14,69 +13,33 @@ class RouteUpdate extends React.Component {
             time: props.routeInfo.time,
             elevation: props.routeInfo.elevation,
             thumbnail: props.routeInfo.thumbnail,
-            activity_type: "ride",
-            route_type: "road"
+            activity_type: props.prevRoute.activity_type,
+            route_type: props.prevRoute.route_type
         }
 
         this.handleSubmit = this.handleSubmit.bind(this);
         this.update = this.update.bind(this);
     }
 
-    handleSubmit(e) {
+    async handleSubmit(e) {
         e.preventDefault();
-        const that = this;
-        // debugger
-        const previousMarkerIds = this.props.previousMarkers.map(marker =>{
-            return(marker.id)
-        })
+        const { routeInfo, previousMarkers, createLocation, deleteLocation, closeModal, history } = this.props;
+        const { route } = await this.props.updateRoute(this.state);
 
-        // this.props.deleteLocations(previousMarkerIds)
-        this.props.previousMarkers.forEach(location => {
-            // debugger
-            that.props.deleteLocation(location.id)
-        })
+        // Rails sent back errors, which the form shows
+        if (!route) return;
 
-
-
-        this.props.updateRoute(this.state)
-            .then(res => {
-                // debugger
-                that.props.routeInfo.coordinatesArray.forEach(coordinate => {
-                    // debugger
-                    that.props.createLocation({
-                        route_id: res.route.id,
-                        sequence: coordinate.sequence,
-                        lat: coordinate.lat,
-                        lng: coordinate.lng,
-                    })
-                })
-                this.props.closeModal();
-                return res;
-            }).then(res => this.props.history.push(`/routes/${res.route.id}`));
+        await Promise.all([
+            ...previousMarkers.map(marker => deleteLocation(marker.id)),
+            ...routeInfo.coordinatesArray.map(({ sequence, lat, lng }) =>
+                createLocation({ route_id: route.id, sequence, lat, lng })
+            )
+        ]);
+        closeModal();
+        history.push(`/routes/${route.id}`);
     }
-    // handleSubmit(e) {
-    //     e.preventDefault();
-        // debugger
-    //     const that = this;
-    //     this.props.createRoute(this.state)
-    //         .then(res => {
-    //             // debugger
-    //             that.props.routeInfo.coordinatesArray.forEach(coordinate => {
-    //                 // debugger
-    //                 that.props.createLocation({
-    //                     route_id: res.route.id,
-    //                     sequence: coordinate.sequence,
-    //                     lat: coordinate.lat,
-    //                     lng: coordinate.lng,
-    //                 })
-    //             })
-    //             this.props.closeModal();
-    //             return res;
-    //         }).then(res => this.props.history.push(`/routes/${res.route.id}`));
-    // }
 
     update(field) {
-        // debugger
         return (event) => {
             this.setState({ [field]: event.target.value });
         };
@@ -86,8 +49,8 @@ class RouteUpdate extends React.Component {
         return (
             <div className="save-errors">
                 {this.props.errors.map((error, i) => (
-                    <ul>
-                        <li key={`error-${i}`}>
+                    <ul key={`error-${i}`}>
+                        <li>
                             {error}
                         </li>
                     </ul>
@@ -117,8 +80,7 @@ class RouteUpdate extends React.Component {
                                     value={this.state.route_type}
                                     onChange={this.update("route_type")}>
 
-                                    <option defaultValue="road" >Road</option>
-                                    {/* <option value="road" selected>Road</option> */}
+                                    <option value="road">Road</option>
                                     <option value="MTB">MTB</option>
                                     <option value="cyclocross">Cyclocross</option>
                                     <option value="trail">Trail</option>

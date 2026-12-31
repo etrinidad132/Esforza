@@ -2,10 +2,9 @@ import { RECEIVE_LOCATION_ERRORS, RECEIVE_LOCATIONS, RECEIVE_LOCATION, REMOVE_LO
 import { CLEAR_ERRORS } from '../actions/error_actions';
 const locationErrorsReducer = (state = [], action) => {
     Object.freeze(state);
-    // debugger
     switch (action.type) {
         case RECEIVE_LOCATION_ERRORS:
-            return action.errors;
+            return [action.error];
         case RECEIVE_LOCATIONS:
             return [];
         case RECEIVE_LOCATION:

@@ -28,25 +28,18 @@ class SessionForm extends React.Component {
   handleSubmit(e) {
     e.preventDefault();
     const user = Object.assign({}, this.state);
-    this.props.processForm(user)
-    // this.props.processForm(user).then(this.props.openModal("sign up"));
-
-    setTimeout(() => {
-      if (!this.props.errors.length > 0) {
-        if (this.props.formType === "signup") {
-          this.props.openModal("sign up");
-        }
+    this.props.processForm(user).then(({ user: savedUser }) => {
+      if (savedUser && this.props.formType === "signup") {
+        this.props.openModal("sign up");
       }
-    }, 1000);
+    });
   }
 
   googleLogin() {
-    // debugger
     this.props.loginDemo();
   }
 
   render() {
-    // debugger
     let formText = "";
     let optionalLink = "";
     let optionalText = "";
@@ -63,7 +56,6 @@ class SessionForm extends React.Component {
     let errorLi = [];
 
     if (this.props.errors.length > 0) {
-      // debugger
       errorLi = this.props.errors.map((error, idx) => {
         return <li key={idx}>{error}</li>;
       });

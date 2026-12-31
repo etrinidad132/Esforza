@@ -10,9 +10,12 @@ export default class WorkoutEdit extends Component {
       time: this.props.preworkout.time,
       elevation: this.props.preworkout.elevation,
       name: this.props.preworkout.name,
-      workout_type: this.props.preworkout.workoutType,
+      activity_type: this.props.preworkout.activity_type,
       description: this.props.preworkout.description,
-      create_date: this.props.preworkout.createDate,
+      date_created: this.props.preworkout.date_created,
+      hours: 0,
+      minutes: 0,
+      seconds: 0,
     };
     this.handleSubmit = this.handleSubmit.bind(this);
     this.update = this.update.bind(this);
@@ -21,7 +24,6 @@ export default class WorkoutEdit extends Component {
   }
 
   componentDidMount() {
-    //   debugger
     this.props.fetchWorkout(this.props.match.params.workoutId).then(() =>
       this.setState({
         id: this.props.preworkout.id,
@@ -31,7 +33,7 @@ export default class WorkoutEdit extends Component {
         elevation: this.props.preworkout.elevation,
         name: this.props.preworkout.name,
         date_created: this.props.preworkout.date_created,
-        workout_type: this.props.preworkout.workoutType,
+        activity_type: this.props.preworkout.activity_type,
         description: this.props.preworkout.description,
         hours: Math.floor(this.props.preworkout.time / 3600),
         minutes: Math.floor((this.props.preworkout.time % 3600) / 60),
@@ -48,7 +50,7 @@ export default class WorkoutEdit extends Component {
     } else {
       this.props.updateWorkout(this.state).then((res) =>
         //   this.props.history.push(`/training/${res.payload.workouts.id}`)
-        this.props.history.push(`/training/${res.workout.id}`)
+        res.workout && this.props.history.push(`/training/${res.workout.id}`)
       );
     }
   }
@@ -74,8 +76,8 @@ export default class WorkoutEdit extends Component {
     return (
       <section className="workout-errors">
         {this.props.errors.map((error, i) => (
-          <ul>
-            <li key={`error-${i}`}>{error}</li>
+          <ul key={`error-${i}`}>
+            <li>{error}</li>
           </ul>
         ))}
       </section>
@@ -89,7 +91,7 @@ export default class WorkoutEdit extends Component {
         <div className="new-workout">
           <form className="new-workout-form" onSubmit={this.handleSubmit}>
             <header>
-              <h1>Manual Entry</h1>
+              <h1>Edit Activity</h1>
             </header>
             <section className="form-sec">
               <div>
@@ -98,6 +100,7 @@ export default class WorkoutEdit extends Component {
                   className="distance-workout-form"
                   type="number"
                   min="0"
+                  step="any"
                   value={this.state.distance}
                   onChange={this.update("distance")}
                 />
@@ -145,20 +148,20 @@ export default class WorkoutEdit extends Component {
                 <label>Sport</label>
                 <select
                   className="sport-workout-form"
-                  value={`${this.state.workout_type}`}
-                  onChange={this.update("workout_type")}
+                  value={this.state.activity_type}
+                  onChange={this.update("activity_type")}
                 >
-                  <option value="Run">Run</option>
-                  <option value="Ride">Ride</option>
-                  <option value="Hike">Hike</option>
-                  <option value="Walk">Walk</option>
+                  <option value="run">Run</option>
+                  <option value="ride">Ride</option>
+                  <option value="hike">Hike</option>
+                  <option value="walk">Walk</option>
                 </select>
                 <label>Date</label>
                 <input
                   type="date"
                   className="date-workout-form"
-                  value={this.state.create_date}
-                  onChange={this.update("create_date")}
+                  value={this.state.date_created}
+                  onChange={this.update("date_created")}
                 />
               </div>
               {/* <div>
@@ -176,6 +179,7 @@ export default class WorkoutEdit extends Component {
                   onChange={this.update("name")}
                 />
                 <label id="name-err"></label>
+                {this.renderErrors()}
               </div>
             </section>
             <hr />

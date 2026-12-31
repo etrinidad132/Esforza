@@ -1,10 +1,9 @@
 import React, { Component } from "react";
-import { Link } from "react-router-dom";
+import { formatDate, formatTime } from "../../util/format";
 
 export default class WorkoutShow extends Component {
   constructor(props) {
     super(props);
-    this.displayTime = this.displayTime.bind(this);
     this.handleDelete = this.handleDelete.bind(this);
     this.handleEdit = this.handleEdit.bind(this);
     // this.likeCounter = this.likeCounter.bind(this);
@@ -43,46 +42,7 @@ export default class WorkoutShow extends Component {
 //     return likeObj;
 //   }
 
-  displayTime(seconds) {
-    let hour = Math.floor(seconds / 3600);
-    let min = Math.floor((seconds % 3600) / 60);
-    let sec = seconds % 60;
-    if (sec < 10) sec = `0${sec}`;
-    if (hour >= 1 && min < 10) min = `0${min}`;
-    return hour >= 1 ? `${hour}:${min}:${sec}` : `${min}:${sec}`;
-  }
 
-  displayDate(inputDate) {
-    let result = [];
-    let date = new Date(...inputDate.split("-"));
-    const days = {
-      4: "Monday",
-      5: "Tuesday",
-      6: "Wednesday",
-      0: "Thursday",
-      1: "Friday",
-      2: "Saturday",
-      3: "Sunday",
-    };
-    const months = {
-      1: "January",
-      2: "February",
-      3: "March",
-      4: "April",
-      5: "May",
-      6: "June",
-      7: "July",
-      8: "August",
-      9: "September",
-      10: "October",
-      11: "November",
-      12: "December",
-    };
-    result.push(days[date.getDay()]);
-    result.push(`${months[date.getMonth()]} ${date.getDate()}`);
-    result.push(date.getFullYear());
-    return result.join(", ");
-  }
 
   handleDelete() {
     this.props
@@ -110,7 +70,6 @@ export default class WorkoutShow extends Component {
 
   render() {
     const { workout, user, recentWorkouts, id, likes, loading } = this.props;
-    // debugger
     // const likeObj = this.likeCounter();
 
     if (loading)
@@ -155,10 +114,8 @@ export default class WorkoutShow extends Component {
           <div className="show-workout-display">
             <header>
               <h1>
-                <Link className="profile-link" to={`/athletes/${user.id}`}>
-                  {user.username}
-                </Link>{" "}
-                - {workout.workoutType}
+                {user.username}{" "}
+                - {workout.activity_type}
               </h1>{" "}
               {/* {button} */}
             </header>
@@ -167,7 +124,7 @@ export default class WorkoutShow extends Component {
                 {this.profilePic()}
                 <section className="show-text">
                   <label className="show-workout-date">
-                    {this.displayDate(workout.date_created)}
+                    {formatDate(workout.date_created, { dateStyle: "full" })}
                   </label>
                   <h2>{workout.name}</h2>
                   <p className="workout-desc">{workout.description}</p>
@@ -180,7 +137,7 @@ export default class WorkoutShow extends Component {
                     <label>Distance</label>
                   </div>
                   <div>
-                    <h3>{this.displayTime(workout.time)}</h3>
+                    <h3>{formatTime(workout.time)}</h3>
                     <label>Duration</label>
                   </div>
                   <div>

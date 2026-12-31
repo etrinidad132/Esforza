@@ -1,6 +1,7 @@
 import React from "react";
 import Modal from "../modal/modal"
 import { Link } from "react-router-dom";
+import { mapsReady } from "../../util/maps";
 
 class RouteNew extends React.Component {
     constructor(props) {
@@ -10,6 +11,7 @@ class RouteNew extends React.Component {
             create: false
         }
 
+        this.mapRef = React.createRef();
         this.markersArray = [];
         this.previousMarkersArray = [];
 
@@ -27,6 +29,7 @@ class RouteNew extends React.Component {
     }
 
     componentDidMount() {
+        if (!mapsReady()) return;
 
         //pseudo code for future feature
         // let center = { lat: 40.7362791, lng: -73.9941211 }
@@ -37,7 +40,7 @@ class RouteNew extends React.Component {
         
         const center = { lat: 40.7362791, lng: -73.9941211 }; // NYC a/A Campus, at least I think
         
-        this.map = new google.maps.Map(this.refs.map, {
+        this.map = new google.maps.Map(this.mapRef.current, {
             zoom: 13,
             center: center
         })
@@ -46,27 +49,21 @@ class RouteNew extends React.Component {
         this.directionsService = new google.maps.DirectionsService;
         this.directionsRenderer = new google.maps.DirectionsRenderer({ map: this.map });
         // const that = this;
-        // debugger
         google.maps.event.addListener(this.map, "click", (event) => {
-            // debugger
             const latLng = { lat: event.latLng.lat(), lng: event.latLng.lng()};
             this.placeMarker(latLng);// make this function next
         })
 
         this.directionsRenderer.addListener("directions_changed", (that) => {
-            // debugger
             const route = this.markersArray.map(marker => {
                 return ({
                     lat: marker.getPosition().lat(),
-                    lng: marker.getPosition().lat()
+                    lng: marker.getPosition().lng()
                 })
             })
             const elevation = this.elevationService;
             const directions = this.directionsRenderer.getDirections();
-            
-            // debugger
             if (directions !== null) {
-                // debugger
                 // this.elevationService.getElevationAlongPath({// asynch request that returns a response, and give it to the callback
                 elevation.getElevationAlongPath({// asynch request that returns a response, and give it to the callback
                     path: route,
@@ -81,7 +78,6 @@ class RouteNew extends React.Component {
 
     placeMarker(location) {
         // const l = location;
-        // debugger
         const marker = new google.maps.Marker({ position: location });
 
         marker.setMap(this.map);
@@ -105,7 +101,6 @@ class RouteNew extends React.Component {
 
         this.setState({
             coordinatesArray: this.markersArray.map((marker, index) => {
-                // debugger
                 return ({
                     lat: marker.getPosition().lat(),
                     lng: marker.getPosition().lng(),
@@ -116,7 +111,6 @@ class RouteNew extends React.Component {
     }
 
     displayRoute(origin, destination, midMarkers, directionsService, directionsRender) {
-        // debugger
         directionsService.route({
             origin: origin,
             destination: destination,
@@ -138,12 +132,10 @@ class RouteNew extends React.Component {
     }
 
     plotElevation(elevationsArray) {
-        // debugger
         let total = 0;
 
         for (let i = 0; i < elevationsArray.length - 1; i++) {
-            // let current = elevationsArray[i];
-            let current = elevationsArray[1].elevation;
+            let current = elevationsArray[i].elevation;
             let next = elevationsArray[i + 1].elevation;
 
             if (Math.sign(current - next) === -1) {
@@ -155,14 +147,12 @@ class RouteNew extends React.Component {
             this.setState({
                 elevation: elevation
             })
-            // debugger
             let elevationElement = document.getElementById("elevation");
             elevationElement.innerHTML = (elevation + " " + "ft");
         }
     }
 
     createUrl(directions) {
-        // debugger
         const route = directions.routes[0];
         const overviewPath = route.overview_path;
         
@@ -171,18 +161,14 @@ class RouteNew extends React.Component {
         const pathColorUrl = `&path=color:0x000033ff|weight:2|`//this works black
         // const pathColorUrl = `&path=color:0x0000ff80|weight:2|`// this works blue
         const overviewPolyline = `enc:${route.overview_polyline}`;
-        const key = `&key=${window.secret}`;
         
-        thumbnailUrl += pathColorUrl + overviewPolyline + key;
-        
-        // debugger
+        thumbnailUrl += pathColorUrl + overviewPolyline;
         this.setState({
             thumbnail: thumbnailUrl
         });
     }
 
     calcTotalDistance(directions) {
-        // debugger
         let distance = 0;
         const route = directions.routes[0];
 
@@ -196,7 +182,7 @@ class RouteNew extends React.Component {
 
         const time = (60 * distanceString / 4.43).toFixed(2);
         this.setState({
-            time: time,
+            time: Math.round(time * 60), // the database stores seconds
             distance: distanceString
         })
 
@@ -209,7 +195,6 @@ class RouteNew extends React.Component {
     }
 
     timeConverter(timeMinutes) {
-        // debugger
         let sec = timeMinutes % 1;
         let min = Math.floor(timeMinutes % 60);
         const hour = Math.floor(timeMinutes / 60);
@@ -228,7 +213,7 @@ class RouteNew extends React.Component {
     }
 
     clear() {
-        if (this.markersArray === 0) {
+        if (this.markersArray.length === 0) {
             return;
         }
         this.previousMarkersArray = [];
@@ -236,7 +221,6 @@ class RouteNew extends React.Component {
     }
 
     undo() {
-        // debugger
         let lastMarker = this.markersArray[this.markersArray.length - 1];
 
         if (!lastMarker) {
@@ -265,7 +249,6 @@ class RouteNew extends React.Component {
     }
 
     redo() {
-        // debugger
         if (this.previousMarkersArray.length === 0) {
             return;
         }
@@ -286,19 +269,17 @@ class RouteNew extends React.Component {
     }
     //refactor this/////////////////////
     save(e) {
-        // debugger
         e.preventDefault();
         this.props.openModal("saveRoute"); // make this thirteenth
         ///////////////////////////////
     }
 
     clearStatistics() {
-        // debugger
         document.getElementById("time").innerHTML = "";
         document.getElementById("distance").innerHTML = "";
         document.getElementById("elevation").innerHTML = "";
         this.directionsRenderer.set("directions", null);
-        this.markersArray.pop().setMap(null);
+        this.markersArray.forEach(marker => marker.setMap(null));
         this.markersArray = [];
         this.setState({
             create: false
@@ -307,7 +288,6 @@ class RouteNew extends React.Component {
 
 
     render() {
-        // debugger
         return (
             <div>
                 <Modal routeInfo={this.state}/>
@@ -326,17 +306,17 @@ class RouteNew extends React.Component {
                     <div className="route-toolbar">
                         <div className="route-toolbar-left">
 
-                            <div className="toolbar-btn" onClick={this.undo}>{/* make this eighth */}
+                            <div className="toolbar-btn" onClick={this.undo}>
                                 <div className="toolbar-btn-icon">
-                                    <i className="fas fa-undo-alt"></i>{/* see if you can find a different undo button during styling */}
+                                    <i className="fas fa-undo-alt"></i>
                                 </div>
 
                                 <div className="toolbar-btn-label">Undo</div>
                             </div>
 
-                            <div className="toolbar-btn" onClick={this.redo}>{/* make this tenth */}
+                            <div className="toolbar-btn" onClick={this.redo}>
                                 <div className="toolbar-btn-icon">
-                                    <i className="fas fa-redo-alt"></i>{/* see if you can find a different redo button during styling */}
+                                    <i className="fas fa-redo-alt"></i>
                                 </div>
 
                                 <div className="toolbar-btn-label">Redo</div>
@@ -344,7 +324,7 @@ class RouteNew extends React.Component {
 
                             <div className='toolbar-btn' onClick={this.clear}>
                                 <div className='toolbar-btn-icon'>
-                                    <i className="fas fa-times"></i>{/* see if you can find a different times button during styling */}
+                                    <i className="fas fa-times"></i>
                                 </div>
 
                                 <div className='toolbar-btn-label'>Clear</div>
@@ -355,15 +335,15 @@ class RouteNew extends React.Component {
                             <button
                                 className={"btn" + (!this.state.create ? " " + "disabled" : " ")}
                                 disabled={!this.state.create}
-                                onClick={this.save}>Save{/* make this twelve */}
+                                onClick={this.save}>Save
                             </button>
                         </div>
-
-                        {/* you stopped here right before the save button ternary */}
                     </div>
                 </div>
 
-                <div id="map" ref='map'></div>{/* this is too create an object for the map to hook on to */}
+                <div id="map" ref={this.mapRef}>
+                    {!mapsReady() && <p className="map-unavailable">The map is unavailable right now.</p>}
+                </div>
                 <div id="stat-panel">
                     <ul className="statistics">
                         <label>Estimated Moving Time

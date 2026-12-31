@@ -27,7 +27,7 @@ $strava-orange: #f24c03;
     height: 100vh;
     padding-top: 116px;
     background-size: cover;
-    background-image: image-url('cycling_peloton.jpg'); 
+    background-image: url('cycling_peloton.jpg'); 
 
     form {
         display: flex;
@@ -117,7 +117,7 @@ form h3 {
     padding-left: 40px;
     font-size: 14px;
     font-weight: 700;
-    background-image: image-url('google_logo.svg');
+    background-image: url('google_logo.svg');
     background-position: 11px;
     background-size: 23px;
     background-repeat: no-repeat;
@@ -125,7 +125,7 @@ form h3 {
 
 .google:hover {
     cursor: pointer;
-    background-image: image-url('google_logo.svg');
+    background-image: url('google_logo.svg');
     -webkit-filter: brightness(70%);
     -webkit-transition: all .25s ease;
     -moz-transition: all .25s ease;

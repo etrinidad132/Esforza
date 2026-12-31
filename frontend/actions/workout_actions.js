@@ -14,7 +14,6 @@ const receiveWorkouts = (workouts) => {
 };
 
 const receiveWorkout = (workout) => {
-  // debugger
   if (workout instanceof Array) {
     return {
       type: RECEIVE_WORKOUT_CRUD_ERRORS,
@@ -29,7 +28,6 @@ const receiveWorkout = (workout) => {
 };
 
 const deleteWorkout = (workoutId) => {
-  // debugger
   return {
     type: DELETE_WORKOUT,
     workoutId: workoutId,
@@ -37,17 +35,9 @@ const deleteWorkout = (workoutId) => {
 };
 
 const receiveErrors = (error) => {
-  // debugger
   return {
     type: RECEIVE_WORKOUT_ERROR,
     error: error,
-  };
-};
-const receiveCrudErrors = (errorsArray) => {
-  // debugger
-  return {
-    type: RECEIVE_WORKOUT_CRUD_ERRORS,
-    errors: errorsArray,
   };
 };
 
@@ -68,13 +58,13 @@ export const fetchWorkout = (workoutId) => (dispatch) =>
 export const createWorkout = (workout) => (dispatch) =>
   APIUtil.createWorkout(workout).then(
     (workout) => dispatch(receiveWorkout(workout)),
-    (err) => dispatch(receiveErrors(err.statusText))
+    (err) => dispatch({ type: RECEIVE_WORKOUT_CRUD_ERRORS, errors: err.responseJSON })
   );
 
 export const updateWorkout = (workout) => (dispatch) =>
   APIUtil.updateWorkout(workout).then(
     (workout) => dispatch(receiveWorkout(workout)),
-    (err) => dispatch(receiveErrors(err.statusText))
+    (err) => dispatch({ type: RECEIVE_WORKOUT_CRUD_ERRORS, errors: err.responseJSON })
   );
 
 export const destroyWorkout = (workoutId) => (dispatch) =>

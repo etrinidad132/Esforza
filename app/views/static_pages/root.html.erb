@@ -1,9 +1,6 @@
 <% if current_user %>
-    <script type="text/javascript"> 
-    window.currentUser = <%= render(
-      "api/users/user.json.jbuilder",
-      user: current_user
-    ).html_safe %>
-    </script>
+  <script>
+    window.currentUser = <%= json_escape(render(partial: "api/users/user", formats: [:json], locals: { user: current_user })).html_safe %>
+  </script>
 <% end %>
-<main id="root">You should not be seeing this :(</main>
+<main id="root"></main>

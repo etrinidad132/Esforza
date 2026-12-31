@@ -42,7 +42,7 @@ user1 = User.create!(
     location: 10032 )
 
 user2 = User.create!(
-    username: Faker::Esport.player, 
+    username: Faker::Esport.unique.player, 
     password: "password", 
     fname: Faker::Name.first_name, 
     lname: Faker::Name.last_name, 
@@ -51,7 +51,7 @@ user2 = User.create!(
     location: Faker::Address.zip_code.to_i )
 
 user3 = User.create!(
-    username: Faker::Esport.player, 
+    username: Faker::Esport.unique.player, 
     password: "password", 
     fname: Faker::Name.first_name, 
     lname: Faker::Name.last_name, 
@@ -60,7 +60,7 @@ user3 = User.create!(
     location: Faker::Address.zip_code.to_i )
 
 user4 = User.create!(
-    username: Faker::Esport.player, 
+    username: Faker::Esport.unique.player, 
     password: "password", 
     fname: Faker::Name.first_name, 
     lname: Faker::Name.last_name, 
@@ -69,7 +69,7 @@ user4 = User.create!(
     location: Faker::Address.zip_code.to_i )
 
 user5 = User.create!(
-    username: Faker::Esport.player, 
+    username: Faker::Esport.unique.player, 
     password: "password", 
     fname: Faker::Name.first_name, 
     lname: Faker::Name.last_name, 
@@ -78,7 +78,7 @@ user5 = User.create!(
     location: Faker::Address.zip_code.to_i )
 
 user6 = User.create!(
-    username: Faker::Esport.player, 
+    username: Faker::Esport.unique.player, 
     password: "password", 
     fname: Faker::Name.first_name, 
     lname: Faker::Name.last_name, 
@@ -92,7 +92,7 @@ p "Users Done"
 users_array = [ user1, user2, user3, user4, user5, user6 ]
 activity_type = ["ride", "run"]
 route_type = ["road", "MTB", "cyclocross", "road", "trail"]
-thumbnail_sample = "https://maps.googleapis.com/maps/api/staticmap?size=300x180&markers=label:S%7C40.76135,-73.98195000000001&markers=label:E%7C40.751990000000006,-73.89285000000001&path=color:0x000033ff|weight:2|enc:mexwFdrpbMdBuF~@wCiAs@sAy@yE_Dl@qBhAoDvEaOjCiIzHqVdEsMpEqNyFwDiGcEiD{BaAq@OKBR@Je@pAMV]`AS|@BDFETg@dBmF~@sC^aAfAgDr@sBhBsFdE_MpCyIrK}[`Pcf@|DuL@MGIFWTo@RU`AgDtAgE`@mAOKwEiEmCgC_BsAqBeByCqCmB{AiBuAqFeEy[gViOgLuKiItC}HlA_DFQ?Mt@qBrAqDjH}RvC_IfJeW|EyMDKPObAqCxA_EVs@Hk@CmAGuA[oGUaEm@{LI_Bv@IlCYzBYfBQhLoApFi@Cc@MwCc@oIQyCCUASH]U}Dy@oPv@C`Ee@h@GGgAECqBR&key=AIzaSyBRXhwNmYap2xKSxbvvczBY9INFdiAXtEE"
+thumbnail_sample = "https://maps.googleapis.com/maps/api/staticmap?size=300x180&markers=label:S%7C40.76135,-73.98195000000001&markers=label:E%7C40.751990000000006,-73.89285000000001&path=color:0x000033ff|weight:2|enc:mexwFdrpbMdBuF~@wCiAs@sAy@yE_Dl@qBhAoDvEaOjCiIzHqVdEsMpEqNyFwDiGcEiD{BaAq@OKBR@Je@pAMV]`AS|@BDFETg@dBmF~@sC^aAfAgDr@sBhBsFdE_MpCyIrK}[`Pcf@|DuL@MGIFWTo@RU`AgDtAgE`@mAOKwEiEmCgC_BsAqBeByCqCmB{AiBuAqFeEy[gViOgLuKiItC}HlA_DFQ?Mt@qBrAqDjH}RvC_IfJeW|EyMDKPObAqCxA_EVs@Hk@CmAGuA[oGUaEm@{LI_Bv@IlCYzBYfBQhLoApFi@Cc@MwCc@oIQyCCUASH]U}Dy@oPv@C`Ee@h@GGgAECqBR"
     
 def user_id_generator(array)
     array.sample
@@ -118,7 +118,7 @@ routeSeed1 = Route.create!(
     elevation: rand(0..300),
     activity_type: "run",
     route_type: "road",
-    thumbnail: "https://maps.googleapis.com/maps/api/staticmap?size=300x180&markers=label:S%7C40.76135,-73.98195000000001&markers=label:E%7C40.751990000000006,-73.89285000000001&path=color:0x000033ff|weight:2|enc:mexwFdrpbMdBuF~@wCiAs@sAy@yE_Dl@qBhAoDvEaOjCiIzHqVdEsMpEqNyFwDiGcEiD{BaAq@OKBR@Je@pAMV]`AS|@BDFETg@dBmF~@sC^aAfAgDr@sBhBsFdE_MpCyIrK}[`Pcf@|DuL@MGIFWTo@RU`AgDtAgE`@mAOKwEiEmCgC_BsAqBeByCqCmB{AiBuAqFeEy[gViOgLuKiItC}HlA_DFQ?Mt@qBrAqDjH}RvC_IfJeW|EyMDKPObAqCxA_EVs@Hk@CmAGuA[oGUaEm@{LI_Bv@IlCYzBYfBQhLoApFi@Cc@MwCc@oIQyCCUASH]U}Dy@oPv@C`Ee@h@GGgAECqBR&key=AIzaSyBRXhwNmYap2xKSxbvvczBY9INFdiAXtEE"
+    thumbnail: "https://maps.googleapis.com/maps/api/staticmap?size=300x180&markers=label:S%7C40.76135,-73.98195000000001&markers=label:E%7C40.751990000000006,-73.89285000000001&path=color:0x000033ff|weight:2|enc:mexwFdrpbMdBuF~@wCiAs@sAy@yE_Dl@qBhAoDvEaOjCiIzHqVdEsMpEqNyFwDiGcEiD{BaAq@OKBR@Je@pAMV]`AS|@BDFETg@dBmF~@sC^aAfAgDr@sBhBsFdE_MpCyIrK}[`Pcf@|DuL@MGIFWTo@RU`AgDtAgE`@mAOKwEiEmCgC_BsAqBeByCqCmB{AiBuAqFeEy[gViOgLuKiItC}HlA_DFQ?Mt@qBrAqDjH}RvC_IfJeW|EyMDKPObAqCxA_EVs@Hk@CmAGuA[oGUaEm@{LI_Bv@IlCYzBYfBQhLoApFi@Cc@MwCc@oIQyCCUASH]U}Dy@oPv@C`Ee@h@GGgAECqBR"
 )
 
 routeSeed2 = Route.create!(
@@ -130,7 +130,7 @@ routeSeed2 = Route.create!(
     elevation: rand(0..300),
     activity_type: "run",
     route_type: "road",
-    thumbnail: "https://maps.googleapis.com/maps/api/staticmap?size=300x180&markers=label:S%7C40.76135,-73.98195000000001&markers=label:E%7C40.751990000000006,-73.89285000000001&path=color:0x000033ff|weight:2|enc:mexwFdrpbMdBuF~@wCiAs@sAy@yE_Dl@qBhAoDvEaOjCiIzHqVdEsMpEqNyFwDiGcEiD{BaAq@OKBR@Je@pAMV]`AS|@BDFETg@dBmF~@sC^aAfAgDr@sBhBsFdE_MpCyIrK}[`Pcf@|DuL@MGIFWTo@RU`AgDtAgE`@mAOKwEiEmCgC_BsAqBeByCqCmB{AiBuAqFeEy[gViOgLuKiItC}HlA_DFQ?Mt@qBrAqDjH}RvC_IfJeW|EyMDKPObAqCxA_EVs@Hk@CmAGuA[oGUaEm@{LI_Bv@IlCYzBYfBQhLoApFi@Cc@MwCc@oIQyCCUASH]U}Dy@oPv@C`Ee@h@GGgAECqBR&key=AIzaSyBRXhwNmYap2xKSxbvvczBY9INFdiAXtEE"
+    thumbnail: "https://maps.googleapis.com/maps/api/staticmap?size=300x180&markers=label:S%7C40.76135,-73.98195000000001&markers=label:E%7C40.751990000000006,-73.89285000000001&path=color:0x000033ff|weight:2|enc:mexwFdrpbMdBuF~@wCiAs@sAy@yE_Dl@qBhAoDvEaOjCiIzHqVdEsMpEqNyFwDiGcEiD{BaAq@OKBR@Je@pAMV]`AS|@BDFETg@dBmF~@sC^aAfAgDr@sBhBsFdE_MpCyIrK}[`Pcf@|DuL@MGIFWTo@RU`AgDtAgE`@mAOKwEiEmCgC_BsAqBeByCqCmB{AiBuAqFeEy[gViOgLuKiItC}HlA_DFQ?Mt@qBrAqDjH}RvC_IfJeW|EyMDKPObAqCxA_EVs@Hk@CmAGuA[oGUaEm@{LI_Bv@IlCYzBYfBQhLoApFi@Cc@MwCc@oIQyCCUASH]U}Dy@oPv@C`Ee@h@GGgAECqBR"
 )
 
 routeSeed3 = Route.create!(
@@ -142,7 +142,7 @@ routeSeed3 = Route.create!(
     elevation: rand(0..300),
     activity_type: "ride",
     route_type: "cyclocross",
-    thumbnail: "https://maps.googleapis.com/maps/api/staticmap?size=300x180&markers=label:S%7C40.76135,-73.98195000000001&markers=label:E%7C40.751990000000006,-73.89285000000001&path=color:0x000033ff|weight:2|enc:mexwFdrpbMdBuF~@wCiAs@sAy@yE_Dl@qBhAoDvEaOjCiIzHqVdEsMpEqNyFwDiGcEiD{BaAq@OKBR@Je@pAMV]`AS|@BDFETg@dBmF~@sC^aAfAgDr@sBhBsFdE_MpCyIrK}[`Pcf@|DuL@MGIFWTo@RU`AgDtAgE`@mAOKwEiEmCgC_BsAqBeByCqCmB{AiBuAqFeEy[gViOgLuKiItC}HlA_DFQ?Mt@qBrAqDjH}RvC_IfJeW|EyMDKPObAqCxA_EVs@Hk@CmAGuA[oGUaEm@{LI_Bv@IlCYzBYfBQhLoApFi@Cc@MwCc@oIQyCCUASH]U}Dy@oPv@C`Ee@h@GGgAECqBR&key=AIzaSyBRXhwNmYap2xKSxbvvczBY9INFdiAXtEE"
+    thumbnail: "https://maps.googleapis.com/maps/api/staticmap?size=300x180&markers=label:S%7C40.76135,-73.98195000000001&markers=label:E%7C40.751990000000006,-73.89285000000001&path=color:0x000033ff|weight:2|enc:mexwFdrpbMdBuF~@wCiAs@sAy@yE_Dl@qBhAoDvEaOjCiIzHqVdEsMpEqNyFwDiGcEiD{BaAq@OKBR@Je@pAMV]`AS|@BDFETg@dBmF~@sC^aAfAgDr@sBhBsFdE_MpCyIrK}[`Pcf@|DuL@MGIFWTo@RU`AgDtAgE`@mAOKwEiEmCgC_BsAqBeByCqCmB{AiBuAqFeEy[gViOgLuKiItC}HlA_DFQ?Mt@qBrAqDjH}RvC_IfJeW|EyMDKPObAqCxA_EVs@Hk@CmAGuA[oGUaEm@{LI_Bv@IlCYzBYfBQhLoApFi@Cc@MwCc@oIQyCCUASH]U}Dy@oPv@C`Ee@h@GGgAECqBR"
 )
 
 route1 = Route.create!(
@@ -487,7 +487,7 @@ p "Seeds Done"
 #     location: 10032 )
 
 # # user2 = User.create!(
-# #     username: Faker::Esport.player, 
+# #     username: Faker::Esport.unique.player, 
 # #     password: "password", 
 # #     fname: Faker::Name.first_name, 
 # #     lname: Faker::Name.last_name, 
@@ -496,7 +496,7 @@ p "Seeds Done"
 # #     location: Faker::Address.zip_code.to_i )
 
 # # user3 = User.create!(
-# #     username: Faker::Esport.player, 
+# #     username: Faker::Esport.unique.player, 
 # #     password: "password", 
 # #     fname: Faker::Name.first_name, 
 # #     lname: Faker::Name.last_name, 
@@ -505,7 +505,7 @@ p "Seeds Done"
 # #     location: Faker::Address.zip_code.to_i )
 
 # # user4 = User.create!(
-# #     username: Faker::Esport.player, 
+# #     username: Faker::Esport.unique.player, 
 # #     password: "password", 
 # #     fname: Faker::Name.first_name, 
 # #     lname: Faker::Name.last_name, 
@@ -514,7 +514,7 @@ p "Seeds Done"
 # #     location: Faker::Address.zip_code.to_i )
 
 # # user5 = User.create!(
-# #     username: Faker::Esport.player, 
+# #     username: Faker::Esport.unique.player, 
 # #     password: "password", 
 # #     fname: Faker::Name.first_name, 
 # #     lname: Faker::Name.last_name, 
@@ -523,7 +523,7 @@ p "Seeds Done"
 # #     location: Faker::Address.zip_code.to_i )
 
 # # user6 = User.create!(
-# #     username: Faker::Esport.player, 
+# #     username: Faker::Esport.unique.player, 
 # #     password: "password", 
 # #     fname: Faker::Name.first_name, 
 # #     lname: Faker::Name.last_name, 
@@ -537,7 +537,7 @@ p "Seeds Done"
 # # users_array = [ user1, user2, user3, user4, user5, user6 ]
 # # activity_type = ["ride", "run"]
 # # route_type = ["road", "MTB", "cyclocross", "road", "trail"]
-# # thumbnail_sample = "https://maps.googleapis.com/maps/api/staticmap?size=300x180&markers=label:S%7C37.80462,-122.41656&markers=label:E%7C37.79795,-122.42374000000001&path=color:0x0000ff80|weight:2|enc:{uveFnndjV}@zAi@x@Dh@HdATpDb@fHj@vHh@dIf@xHrJkAjDa@XG`D]~ASpDe@fFm@&key=AIzaSyCpCGBt5GjRXJ8H48OKvz2TeuoNWAqlZko"
+# # thumbnail_sample = "https://maps.googleapis.com/maps/api/staticmap?size=300x180&markers=label:S%7C37.80462,-122.41656&markers=label:E%7C37.79795,-122.42374000000001&path=color:0x0000ff80|weight:2|enc:{uveFnndjV}@zAi@x@Dh@HdATpDb@fHj@vHh@dIf@xHrJkAjDa@XG`D]~ASpDe@fFm@"
     
 # def user_id_generator(array)
 #     array.sample
@@ -563,7 +563,7 @@ p "Seeds Done"
 #     elevation: rand(0..300),
 #     activity_type: "run",
 #     route_type: "road",
-#     thumbnail: "https://maps.googleapis.com/maps/api/staticmap?size=300x180&markers=label:S%7C37.80462,-122.41656&markers=label:E%7C37.79795,-122.42374000000001&path=color:0x0000ff80|weight:2|enc:{uveFnndjV}@zAi@x@Dh@HdATpDb@fHj@vHh@dIf@xHrJkAjDa@XG`D]~ASpDe@fFm@&key=AIzaSyCpCGBt5GjRXJ8H48OKvz2TeuoNWAqlZko"
+#     thumbnail: "https://maps.googleapis.com/maps/api/staticmap?size=300x180&markers=label:S%7C37.80462,-122.41656&markers=label:E%7C37.79795,-122.42374000000001&path=color:0x0000ff80|weight:2|enc:{uveFnndjV}@zAi@x@Dh@HdATpDb@fHj@vHh@dIf@xHrJkAjDa@XG`D]~ASpDe@fFm@"
 # )
 
 # routeSeed2 = Route.create!(
@@ -575,7 +575,7 @@ p "Seeds Done"
 #     elevation: rand(0..300),
 #     activity_type: "run",
 #     route_type: "road",
-#     thumbnail: "https://maps.googleapis.com/maps/api/staticmap?size=300x180&markers=label:S%7C37.80462,-122.41656&markers=label:E%7C37.79795,-122.42374000000001&path=color:0x0000ff80|weight:2|enc:{uveFnndjV}@zAi@x@Dh@HdATpDb@fHj@vHh@dIf@xHrJkAjDa@XG`D]~ASpDe@fFm@&key=AIzaSyCpCGBt5GjRXJ8H48OKvz2TeuoNWAqlZko"
+#     thumbnail: "https://maps.googleapis.com/maps/api/staticmap?size=300x180&markers=label:S%7C37.80462,-122.41656&markers=label:E%7C37.79795,-122.42374000000001&path=color:0x0000ff80|weight:2|enc:{uveFnndjV}@zAi@x@Dh@HdATpDb@fHj@vHh@dIf@xHrJkAjDa@XG`D]~ASpDe@fFm@"
 # )
 
 # routeSeed3 = Route.create!(
@@ -587,7 +587,7 @@ p "Seeds Done"
 #     elevation: rand(0..300),
 #     activity_type: "ride",
 #     route_type: "cyclocross",
-#     thumbnail: "https://maps.googleapis.com/maps/api/staticmap?size=300x180&markers=label:S%7C37.80462,-122.41656&markers=label:E%7C37.79795,-122.42374000000001&path=color:0x0000ff80|weight:2|enc:{uveFnndjV}@zAi@x@Dh@HdATpDb@fHj@vHh@dIf@xHrJkAjDa@XG`D]~ASpDe@fFm@&key=AIzaSyCpCGBt5GjRXJ8H48OKvz2TeuoNWAqlZko"
+#     thumbnail: "https://maps.googleapis.com/maps/api/staticmap?size=300x180&markers=label:S%7C37.80462,-122.41656&markers=label:E%7C37.79795,-122.42374000000001&path=color:0x0000ff80|weight:2|enc:{uveFnndjV}@zAi@x@Dh@HdATpDb@fHj@vHh@dIf@xHrJkAjDa@XG`D]~ASpDe@fFm@"
 # )
 
 # # route1 = Route.create!(

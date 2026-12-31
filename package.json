@@ -1,46 +1,42 @@
 {
   "name": "esforza",
+  "version": "2.0.0",
   "private": true,
-  "dependencies": {
-    "@babel/core": "^7.9.0",
-    "@babel/preset-env": "^7.9.0",
-    "@babel/preset-react": "^7.9.4",
-    "babel-loader": "^8.1.0",
-    "react": "^16.13.1",
-    "react-dom": "^16.13.1",
-    "react-redux": "^7.2.0",
-    "react-router-dom": "^5.1.2",
-    "redux": "^4.0.5",
-    "redux-logger": "^3.0.6",
-    "redux-thunk": "^2.3.0",
-    "webpack": "^4.42.1",
-    "webpack-cli": "^3.3.11"
-  },
-  "description": "This README would normally document whatever steps are necessary to get the application up and running.",
-  "version": "1.0.0",
-  "main": "index.js",
-  "directories": {
-    "lib": "lib",
-    "test": "test"
-  },
+  "description": "Route builder and activity tracker inspired by Strava",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "webpack -w --mode=development",
-    "postinstall": "webpack"
+    "build": "npm run build:icons && npm run build:css && npm run build:js",
+    "build:js": "webpack --mode=production",
+    "build:css": "sass --no-source-map --style=compressed app/assets/stylesheets/application.scss app/assets/builds/application.css",
+    "build:icons": "node script/copy_icons.mjs",
+    "watch": "webpack --watch --mode=development",
+    "watch:css": "sass --watch --no-source-map app/assets/stylesheets/application.scss app/assets/builds/application.css"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/etrinidad132/Esforza.git"
   },
-  "keywords": [],
-  "author": "",
+  "author": "Edward Trinidad",
   "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/etrinidad132/Esforza/issues"
-  },
-  "homepage": "https://github.com/etrinidad132/Esforza#readme",
   "engines": {
-    "node": "10.13.0",
-    "npm": "6.4.1"
+    "node": ">=20"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-redux": "^9.3.3",
+    "react-router-dom": "^7.18.8",
+    "redux": "^5.0.1",
+    "redux-logger": "^3.0.6",
+    "redux-thunk": "^3.1.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^8.1.9",
+    "@babel/preset-env": "^8.1.5",
+    "@babel/preset-react": "^8.1.5",
+    "@fortawesome/fontawesome-free": "^7.3.1",
+    "babel-loader": "^10.1.1",
+    "sass": "^2.3.0",
+    "webpack": "^5.114.5",
+    "webpack-cli": "^8.0.0"
   }
 }

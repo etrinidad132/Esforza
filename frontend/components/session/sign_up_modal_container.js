@@ -11,7 +11,6 @@ const msp = (state) => ({
 
 const mdp = (dispatch) => ({
     updateUser: (user) => dispatch(updateUser(user)),
-    openModal: (modal) => dispatch(openModal(modal)),
     closeModal: () => dispatch(closeModal())
 })
 
