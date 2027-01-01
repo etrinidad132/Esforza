@@ -92,8 +92,6 @@ GEM
     drb (2.3.2)
     erb (6.1.0)
     erubi (1.13.1)
-    faker (3.8.0)
-      i18n (>= 1.8.11, < 2)
     globalid (1.5.0)
       activesupport (>= 6.1)
     i18n (1.15.2)
@@ -258,7 +256,6 @@ DEPENDENCIES
   bcrypt (~> 3.1)
   bootsnap
   debug
-  faker (~> 3.5)
   jbuilder (~> 2.13)
   pg (~> 1.5)
   propshaft
@@ -295,7 +292,6 @@ CHECKSUMS
   drb (2.3.2) sha256=14c535ddc25c0a3eebace5b61d30697bd55762d6accf53fa95bca18109e318ef
   erb (6.1.0) sha256=23b3069b7da84f36519eb4a18f40bb8e79b98efa9afacdaaf19e39eff350037b
   erubi (1.13.1) sha256=a082103b0885dbc5ecf1172fede897f9ebdb745a4b97a5e8dc63953db1ee4ad9
-  faker (3.8.0) sha256=c147b308df73a90f27a4fc84f18d4c22ef0ad9c2a64b2b61c86fd0ca71753efc
   globalid (1.5.0) sha256=2b38ddb12f0765feba4a38b71032d8917ee341aaec0931f5d362eb5b192de4a3
   i18n (1.15.2) sha256=00f9eb62412fe593b2a65a97daa75300d37abb8f7202ec748e94b6d46a9dd1b5
   io-console (0.9.6) sha256=1df4aee1622ab6666cd0a5ae5ad9ccc77bddd32d6c3a325fa452011ef1e4b9c1

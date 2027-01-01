@@ -1,0 +1,303 @@
+// Layout for phones and narrow windows. Loaded last, so it wins over the
+// desktop styles above it.
+
+// The activity table is wider than a laptop screen
+@media (max-width: 1500px) {
+  .training-main {
+    align-items: flex-start;
+    padding: 85px 33px 40px;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 1000px) {
+  img {
+    max-width: 100%;
+  }
+
+  .navbar-main {
+    box-sizing: border-box;
+    justify-content: space-between;
+    padding: 0 12px;
+  }
+
+  .logo {
+    padding-left: 0;
+  }
+
+  .navbar-side {
+    min-width: 0;
+    width: auto;
+    margin-left: 8px;
+    flex: 1;
+  }
+
+  .navbar-left-side,
+  .navbar-right-side {
+    width: auto;
+    margin-right: 0;
+
+    > span {
+      padding-left: 0;
+    }
+  }
+
+  .splash .main-container {
+    height: auto;
+    min-height: 70vh;
+
+    h2 {
+      padding: 60px 20px 20px;
+      font-size: 34px;
+    }
+  }
+
+  .footer {
+    height: auto;
+    padding-bottom: 30px;
+
+    .footer-content {
+      flex-wrap: wrap;
+      gap: 24px;
+      padding: 40px 20px 0;
+
+      section {
+        min-width: 120px;
+      }
+    }
+  }
+
+  .form-container form,
+  .form-type {
+    box-sizing: border-box;
+    width: min(400px, 100% - 32px);
+  }
+
+  .dashboard-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 110px 16px 40px;
+  }
+
+  .user-statistics,
+  .activity-feed,
+  .personal-ads {
+    position: static;
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+  }
+
+  .activity-feed {
+    overflow: visible;
+  }
+
+  .banner {
+    background-position-y: center;
+  }
+
+  .activity-feed-item .avatar-image-mini {
+    flex-shrink: 0;
+  }
+
+  .activity-feed-item-stats {
+    flex-wrap: wrap;
+    gap: 10px 0;
+  }
+
+  .route-container {
+    padding: 88px 20px 40px;
+  }
+
+  // Leaves room for the edit and delete icons beside each card
+  .route-index {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 30px 40px;
+    box-sizing: border-box;
+    padding: 30px 0 0 20px;
+  }
+
+  .route-index-item-container {
+    float: none;
+    width: auto;
+    margin: 0;
+  }
+
+  .route-name {
+    height: auto;
+    margin-bottom: 15px;
+  }
+
+  .map-thumbnail {
+    height: auto;
+    aspect-ratio: 5 / 3;
+    object-fit: cover;
+  }
+
+  .route-show {
+    display: block;
+  }
+
+  .route-show-content {
+    margin: 0 20px;
+  }
+
+  .route-show-main {
+    flex-direction: column;
+  }
+
+  .minimap {
+    width: 100%;
+    height: auto;
+    padding: 0;
+  }
+
+  .route-show-stats {
+    padding: 30px 0;
+  }
+
+  .route-navbar {
+    padding: 14px 12px;
+  }
+
+  .route-toolbar {
+    height: auto;
+    min-height: 38px;
+    flex-wrap: wrap;
+  }
+
+  .toolbar-btn {
+    padding: 0 10px;
+  }
+
+  #map {
+    height: 80vh;
+  }
+
+  #stat-panel {
+    box-sizing: border-box;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+    justify-content: center;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .route-save-modal {
+    width: min(650px, 100vw - 24px);
+  }
+
+  .save-main {
+    box-sizing: border-box;
+    max-height: 75vh;
+  }
+
+  .inline-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    margin: 15px 0;
+  }
+
+  .route-save-name {
+    width: 100%;
+  }
+
+  .modal-container form {
+    box-sizing: border-box;
+    width: min(635px, 100vw - 24px);
+    height: auto;
+    gap: 14px;
+
+    input,
+    select {
+      box-sizing: border-box;
+      width: min(300px, 100vw - 90px);
+    }
+
+    button {
+      width: min(312px, 100vw - 90px);
+    }
+  }
+
+  // The table scrolls sideways instead of stretching the page
+  .training-main {
+    align-items: stretch;
+    padding: 85px 16px 40px;
+    overflow-x: auto;
+
+    .training-head {
+      width: auto;
+    }
+
+    th,
+    td {
+      width: 8em;
+      flex-shrink: 0;
+    }
+
+    .title-header,
+    .table-string {
+      width: 12em;
+    }
+  }
+
+  .new-workout div {
+    padding-right: 0;
+  }
+
+  .new-workout-form {
+    width: 100%;
+  }
+
+  .form-sec {
+    flex-wrap: wrap;
+    gap: 16px 30px;
+    max-width: 100%;
+  }
+
+  .title-workout-form,
+  .description-workout-form {
+    box-sizing: border-box;
+    width: min(455px, 100vw - 40px);
+  }
+
+  .show-workout-container,
+  .show-workout-main {
+    height: auto;
+  }
+
+  .show-workout-main {
+    flex-direction: column;
+    gap: 16px;
+    margin: 0 16px;
+  }
+
+  .show-workout-display {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .show-workout-info {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .show-workout-left,
+  .show-workout-right {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 130px;
+    border: 1px solid #ccccd1;
+    border-top: none;
+    padding-bottom: 20px;
+  }
+
+  .show-workout-right section {
+    margin-top: 24px;
+  }
+}

@@ -8,7 +8,6 @@ gem "pg", "~> 1.5"
 gem "puma", ">= 6.0"
 gem "bcrypt", "~> 3.1"
 gem "jbuilder", "~> 2.13"
-gem "faker", "~> 3.5"
 gem "bootsnap", require: false
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 

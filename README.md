@@ -69,4 +69,4 @@ The app also runs without a key, but the maps stay blank. Run the tests with `bi
 
 ## Deploy
 
-Set `DATABASE_URL`, `SECRET_KEY_BASE` and `GOOGLE_MAPS_KEY` as environment variables on the host. `bin/rails assets:precompile` also builds the React bundle.
+Set `DATABASE_URL`, `SECRET_KEY_BASE` and `GOOGLE_MAPS_KEY` as environment variables on the host. `bin/rails assets:precompile` also builds the React bundle, and `bin/rails db:prepare` sets up the database and resets the shared demo account. Other accounts are left alone.
