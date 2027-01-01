@@ -41,10 +41,8 @@ $strava-orange: #f24c03;
     right: 15%;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    // width: 240px;
+    gap: 14px;
     width: 17%;
-    height: 300px;
 
     p {
         margin: 10px 0 10px 0;

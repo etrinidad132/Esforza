@@ -143,23 +143,6 @@ class Dashboard extends React.Component {
               </a>
             </div>
           </section>
-          <section>
-            <div>
-              <img className="linkedin" src={window.angelListIcon} />
-            </div>
-            <div>
-              <label>Angel List</label>
-              <p>Check out my AngelList and see my profile!</p>
-              <a
-                className="personal"
-                target="_blank"
-                rel="noopener noreferrer"
-                href="https://angel.co/u/edward-trinidad"
-              >
-                View My Profile
-              </a>
-            </div>
-          </section>
         </div>
       </div>
     );
